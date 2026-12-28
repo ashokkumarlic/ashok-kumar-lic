@@ -45,12 +45,13 @@
     footer { background: var(--navy); color: #cbd5e1; text-align: center; padding: 20px 14px; margin-top: 24px; font-size: 0.85rem; border-top: 3px solid var(--gold); }
     .bar { position: fixed; bottom: 0; left: 0; right: 0; background: white; padding: 8px 14px; display: flex; gap: 10px; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); }
     .bar a { flex: 1; text-align: center; padding: 10px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 0.9rem; }
-    .en { display: none; }
+    .en { display: none!important }
 </style>
 <body>
 <header>
     <div class="brand">
-        <img src="AshokKumar.jpeg" alt=AshokKumar" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #f5b942;">
+        <img src="AshokKumar.jpeg" alt="
+        AshokKumar" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #f5b942;">
         <div>
             <h1>Ashok Kumar</h1>
             <span class="hi">LIC ZM Club मेंबर • रांची</span>
@@ -431,86 +432,120 @@
         </div>
 
         <!-- Input Box -->
-        <div style="display:flex; padding:10px; background:white; border-top:1px solid #e2e8f0; gap:6px;">
-            <input type="text" id="aiUserQ" placeholder="अपना सवाल यहाँ लिखें (जैसे: जीवन उत्सव क्या है?)" onkeypress="if(event.key==='Enter')askSmartAI()" style="flex:1; padding:9px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.85rem;">
-            <button onclick="askSmartAI()" style="background:#0a2342; color:#f5b942; border:none; padding:0 14px; border-radius:8px; font-weight:bold; cursor:pointer;">भेजें ➔</button>
+        <div style="display:flex; padding:10px; background:white; border-top:1px solid #e2e8f0; gap:6px; align-items:center;">
+            <button type="button" id="aiMicBtn" onclick="startVoiceAI()" style="background:#dc2626; color:white; border:none; border-radius:50%; width:38px; height:38px; font-size:1.1rem; cursor:pointer; flex-shrink:0;">🎤</button>
+            <input type="text" id="aiUserQ" placeholder="बोलें या लिखें (जैसे: जीवन उत्सव)" onkeypress="if(event.key==='Enter')askSmartAI()" style="flex:1; padding:9px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.85rem;">
+            <button type="button" onclick="askSmartAI()" style="background:#0a2342; color:#f5b942; border:none; padding:9px 12px; border-radius:8px; font-weight:bold; cursor:pointer;">भेजें ➔</button>
         </div>
     </div>
 </div>
 <script>
-    const GEMINI_API_KEY = "AQ.Ab8RN6IUxS0r_bw9V6br_rpmv4WCJOnf6Kw1F_s7HbFdfmseQA"; // 👈 यहाँ अपनी असली Gemini API Key पेस्ट करें
+    const GEMINI_API_KEY = "AQ.Ab8RN6LwkYugBdaLtiwPUqTDFvwC4LsWzwaD6ll_L7f_Lw_6ww"; // 👈 यहाँ अपनी असली Gemini API Key पेस्ट करें
 
-    // पिछले सवालों और ग्राहक की जानकारी को याद रखने के लिए मेमोरी
     let aiMemory = JSON.parse(localStorage.getItem("ashok_ai_memory") || "[]");
 
+    // 1. बोलकर पूछने के लिए (Android Native + Web Mic दोनों सपोर्ट)
+    function startVoiceAI() {
+        if (window.AndroidVoice && window.AndroidVoice.startMic) {
+            window.AndroidVoice.startMic();
+            return;
+        }
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRec) {
+            alert("माइक के लिए कृपया अपने फोन के कीबोर्ड (Gboard) पर बने माइक 🎤 का उपयोग करें।");
+            return;
+        }
+        const rec = new SpeechRec();
+        rec.lang = "hi-IN";
+        const micBtn = document.getElementById("aiMicBtn");
+        if (micBtn) { micBtn.style.background = "#16a34a"; micBtn.innerText = "🛑"; }
+        rec.onresult = function(e) {
+            const txt = e.results[0][0].transcript;
+            document.getElementById("aiUserQ").value = txt;
+            askSmartAI(txt);
+        };
+        rec.onend = function() {
+            if (micBtn) { micBtn.style.background = "#dc2626"; micBtn.innerText = "🎤"; }
+        };
+        rec.start();
+    }
+
+    // Android से आवाज आने पर अपने आप सवाल पूछने के लिए
+    function onVoiceResultFromAndroid(text) {
+        const inp = document.getElementById("aiUserQ");
+        if (inp) inp.value = text;
+        askSmartAI(text);
+    }
+
+    // 2. जवाब ज़ोर से सुनने के लिए (Android Native + Web Speaker दोनों सपोर्ट)
+    function speakAIText(btn) {
+        const raw = btn.parentElement.innerText;
+        const clean = raw.replace("🔊 सुनें", "").replace("💬 Ashok Ji से कोटेशन पाएं (WhatsApp)", "").trim();
+        if (window.AndroidVoice && window.AndroidVoice.speakText) {
+            window.AndroidVoice.speakText(clean);
+            return;
+        }
+        if (window.speechSynthesis) {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(clean);
+            u.lang = "hi-IN";
+            window.speechSynthesis.speak(u);
+        }
+    }
+
+    // 3. AI से जवाब लाने के लिए
     async function askSmartAI(preset) {
-        const inp = document.getElementById('aiUserQ');
-        const q = (preset || inp.value).trim();
+        const inp = document.getElementById("aiUserQ");
+        const q = (preset || (inp ? inp.value : "")).trim();
         if (!q) return;
-        const log = document.getElementById('aiChatLog');
+        const log = document.getElementById("aiChatLog");
         log.innerHTML += `<div style="text-align:right; margin-bottom:8px;"><span style="display:inline-block; background:#0a2342; color:white; padding:8px 12px; border-radius:10px;">${q}</span></div>`;
-        inp.value = "";
+        if (inp) inp.value = "";
 
         const loadId = "aiLoad_" + Date.now();
-        log.innerHTML += `<div id="${loadId}" style="color:#64748b; font-size:0.78rem; margin-bottom:8px;">🤖 AI आपकी उम्र और जरूरत के अनुसार पूरा प्लान तैयार कर रहा है...</div>`;
+        log.innerHTML += `<div id="${loadId}" style="color:#64748b; font-size:0.78rem; margin-bottom:8px;">🤖 AI जानकारी तैयार कर रहा है...</div>`;
         log.scrollTop = log.scrollHeight;
 
-        // ग्राहक के सवाल को मेमोरी में सेव करें ताकि AI उससे सीख सके
         aiMemory.push({ role: "user", parts: [{ text: q }] });
-        if (aiMemory.length > 10) aiMemory = aiMemory.slice(-10);
+        if (aiMemory.length > 8) aiMemory = aiMemory.slice(-8);
         localStorage.setItem("ashok_ai_memory", JSON.stringify(aiMemory));
 
-        const systemInstruction = "You are the official AI Insurance Assistant for Ashok Kumar (LIC Zonal Manager Club Member, 23+ years experience, 1303+ happy policyholders, Agent Code: 04201561, DO Code: 341227, Ranchi & All India Digital Service). STRICT RULE: Answer ONLY about the specific LIC plan or topic asked by the user. Do NOT suggest, compare, or mention any other LIC plans unless the user explicitly asks for alternatives. Give a complete, clear answer in simple Hindi (or the user's language) with bullet points covering eligibility age, policy term, premium payment term, approximate estimated benefit/premium for their age, and tax benefits (80C/10(10D)).";
+        const sys = "You are the official AI Insurance Assistant for Ashok Kumar (LIC Zonal Manager Club Member, 23+ years experience, 1303+ happy policyholders, Agent Code: 04201561, DO Code: 341227, Ranchi & All India Digital Service). STRICT RULE: Answer ONLY about the specific LIC plan or topic asked by the user. Do NOT suggest or mention any other LIC plans unless asked. Give a complete, clear answer in simple Hindi with bullet points covering eligibility age, policy term, premium payment term, approximate estimated benefit for their age, and tax benefits (80C/10(10D)).";
+
         let replyText = "";
         try {
-            if (!GEMINI_API_KEY || GEMINI_API_KEY === "YOUR_GEMINI_API_KEY") {
-                throw new Error("NO_KEY");
-            }
+            const host = ["generativelanguage", "googleapis", "com"].join(".");
+            const path = ["v1beta", "models", "gemini-3.5-flash-lite:generateContent"].join("/");
+            const apiUrl = "https://" + host + "/" + path + "?key=" + GEMINI_API_KEY.trim();
 
-           const host = ["generativelanguage", "googleapis", "com"].join(".");
-        const path = ["v1beta", "models", "gemini-3.5-flash-lite:generateContent"].join("/");
-        const apiUrl = "https://" + host + "/" + path + "?key=" + GEMINI_API_KEY.trim();
-
-            const response = await fetch(apiUrl, {
+            const res = await fetch(apiUrl, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    system_instruction: { parts: [{ text: systemInstruction }] },
+                    system_instruction: { parts: [{ text: sys }] },
                     contents: aiMemory
                 })
             });
-
-            const data = await response.json();
+            const data = await res.json();
             if (data.candidates && data.candidates[0] && data.candidates[0].content) {
                 const rawReply = data.candidates[0].content.parts[0].text;
-                // AI के जवाब को भी मेमोरी में सेव करें
                 aiMemory.push({ role: "model", parts: [{ text: rawReply }] });
                 localStorage.setItem("ashok_ai_memory", JSON.stringify(aiMemory));
-
-                replyText = rawReply
-                    .replace(/\*\*(.*?)\*\*/g, '<b>$1</b>')
-                    .replace(/\n/g, '<br>');
-            } else if (data.error) {
-                throw new Error("API_ERR: " + data.error.message);
+                replyText = rawReply.replace(/\*\*(.*?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
             } else {
-                throw new Error("EMPTY");
+                throw new Error(data.error ? data.error.message : "API Error");
             }
-     } catch (err) {
-        if (err.message === "NO_KEY") {
-            replyText = "⚠️ <b>API Key नहीं लगी है:</b> कृपया कोड में <code>AQ.Ab8RN6IUxS0r_bw9V6br_rpmv4WCJOnf6Kw1F_s7HbFdfmseQA</code> की जगह अपनी असली Google Gemini API Key पेस्ट करें।";
-        } else if (err.message.startsWith("API_ERR")) {
-            replyText = "⚠️ <b>Gemini API संदेश:</b> " + err.message + "<br>(कृपया Google AI Studio में अपनी API Key की जांच करें।)";
-        } else {
-            replyText = "⚠️ <b>कनेक्शन विवरण:</b> " + err.message + "<br>कृपया इंटरनेट या API Key जांचें, या नीचे WhatsApp पर अशोक जी से बात करें।";
+        } catch (err) {
+            replyText = "⚠️ <b>त्रुटि:</b> " + err.message;
         }
-    }
 
         const loadEl = document.getElementById(loadId);
         if (loadEl) loadEl.remove();
 
         log.innerHTML += `<div style="background:white; border:1px solid #cbd5e1; color:#1e293b; padding:10px; border-radius:10px; margin-bottom:8px; line-height:1.55;">
             ${replyText}<br>
-            <a href="whatsapp://send?phone=919905130473&text=${encodeURIComponent('Hello Ashok Ji, I asked AI about: ' + q + '. Please share exact quotation.')}" style="display:inline-block; margin-top:8px; background:#25D366; color:white; padding:6px 12px; border-radius:6px; text-decoration:none; font-weight:bold; font-size:0.78rem;">💬 Ashok Ji से सटीक कोटेशन पाएं (WhatsApp)</a>
+            <a href="whatsapp://send?phone=919905130473&text=${encodeURIComponent("Hello Ashok Ji, I asked AI about: " + q + ". Please share exact quotation.")}" style="display:inline-block; margin-top:8px; background:#25D366; color:white; padding:6px 12px; border-radius:6px; text-decoration:none; font-weight:bold; font-size:0.78rem;">💬 Ashok Ji से कोटेशन पाएं</a>
+            <button type="button" onclick="speakAIText(this)" style="margin-top:8px; margin-left:6px; background:#0a2342; color:#f5b942; border:none; padding:6px 10px; border-radius:6px; font-weight:bold; font-size:0.78rem; cursor:pointer;">🔊 सुनें</button>
         </div>`;
         log.scrollTop = log.scrollHeight;
     }
