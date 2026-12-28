@@ -1,519 +1,410 @@
 <!DOCTYPE html>
 <html lang="hi">
-
-
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ashok Kumar - LIC Advisor</title>
+<title>Ashok Kumar - 24x7 Digital LIC Advisor</title>
 <style>
-    :root { --navy: #0a2342; --blue: #143d73; --gold: #f5b942; --bg: #f2f5f9; --wa: #25D366; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
-    body { background: var(--bg); color: #1e293b; line-height: 1.5; padding-bottom: 70px; }
-    header { background: var(--navy); color: white; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; border-bottom: 2px solid var(--gold); }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .avatar { width: 38px; height: 38px; background: var(--gold); color: var(--navy); font-weight: bold; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
-    .brand h1 { font-size: 1.1rem; }
-    .brand span { font-size: 0.75rem; color: var(--gold); display: block; }
-    .lang-btn { background: transparent; color: var(--gold); border: 1px solid var(--gold); padding: 5px 12px; border-radius: 20px; font-weight: bold; font-size: 0.8rem; }
-    .hero { background: linear-gradient(160deg, var(--navy), var(--blue)); color: white; text-align: center; padding: 28px 16px 40px; border-radius: 0 0 25px 25px; }
-    .badge { background: var(--gold); color: var(--navy); padding: 4px 14px; border-radius: 20px; font-weight: bold; font-size: 0.8rem; display: inline-block; margin-bottom: 12px; }
-    .hero h2 { font-size: 1.4rem; margin-bottom: 8px; }
-    .hero p { font-size: 0.9rem; color: #cbd5e1; margin-bottom: 18px; }
-    .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 380px; margin: 0 auto; }
-    .btn { padding: 11px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 0.9rem; text-align: center; border: none; cursor: pointer; }
-    .btn-wa { background: var(--wa); color: white; }
-    .btn-call { background: var(--gold); color: var(--navy); }
-    .btn-share { grid-column: span 2; background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3); }
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: white; margin: -22px 16px 16px; padding: 12px 6px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); text-align: center; }
-    .stats h4 { color: var(--navy); font-size: 1rem; }
-    .stats span { color: #64748b; font-size: 0.72rem; display: block; }
-    .container { padding: 10px 16px; }
-    .sec-title { color: var(--navy); font-size: 1.15rem; font-weight: bold; margin: 16px 0 10px; border-left: 4px solid var(--gold); padding-left: 8px; }
-    .card { background: white; padding: 14px; border-radius: 12px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
-    .tag { background: #fff4d8; color: #9a6700; font-size: 0.72rem; font-weight: bold; padding: 2px 8px; border-radius: 10px; display: inline-block; margin-bottom: 4px; }
-    .card h3 { color: var(--navy); font-size: 1rem; margin-bottom: 4px; }
-    .card p { color: #64748b; font-size: 0.85rem; }
-    .srv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .srv { background: white; padding: 12px; border-radius: 10px; border-bottom: 3px solid var(--blue); }
-    .srv h4 { color: var(--navy); font-size: 0.9rem; margin-bottom: 3px; }
-    .srv p { color: #64748b; font-size: 0.78rem; }
-    .form-box { background: white; padding: 16px; border-radius: 14px; border-top: 4px solid var(--gold); box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
-    .fg { margin-bottom: 10px; }
-    .fg label { display: block; font-weight: bold; color: var(--navy); font-size: 0.85rem; margin-bottom: 4px; }
-    .fg input, .fg select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; }
-    .sub-btn { width: 100%; background: var(--navy); color: var(--gold); border: none; padding: 13px; font-weight: bold; border-radius: 10px; font-size: 1rem; cursor: pointer; }
-    footer { background: var(--navy); color: #cbd5e1; text-align: center; padding: 20px 14px; margin-top: 24px; font-size: 0.85rem; border-top: 3px solid var(--gold); }
-    .bar { position: fixed; bottom: 0; left: 0; right: 0; background: white; padding: 8px 14px; display: flex; gap: 10px; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); }
-    .bar a { flex: 1; text-align: center; padding: 10px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 0.9rem; }
-    .en { display: none; }
+:root { --navy: #0a2342; --blue: #143d73; --gold: #f5b942; --bg: #f1f5f9; --wa: #25D366; }
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+body { background: var(--bg); color: #1e293b; line-height: 1.5; padding-bottom: 75px; }
+header { background: var(--navy); color: white; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; border-bottom: 2px solid var(--gold); }
+.brand { display: flex; align-items: center; gap: 10px; }
+.logo-badge { width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--gold); object-fit: cover; }
+.brand h1 { font-size: 1.05rem; }
+.brand span { font-size: 0.72rem; color: var(--gold); display: block; }
+.lang-btn { background: transparent; color: var(--gold); border: 1px solid var(--gold); padding: 5px 12px; border-radius: 20px; font-weight: bold; font-size: 0.78rem; cursor: pointer; }
+.hero { background: linear-gradient(160deg, var(--navy), var(--blue)); color: white; text-align: center; padding: 26px 16px 45px; border-radius: 0 0 28px 28px; }
+.hero-img { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); display: block; margin: 0 auto 12px; }
+.tag-pill { background: var(--gold); color: var(--navy); padding: 4px 14px; border-radius: 20px; font-weight: bold; font-size: 0.78rem; display: inline-block; margin-bottom: 10px; }
+.hero h2 { font-size: 1.3rem; margin-bottom: 8px; }
+.hero p { font-size: 0.88rem; color: #e2e8f0; margin-bottom: 18px; }
+.hero-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 400px; margin: 0 auto; }
+.btn { padding: 11px 10px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 0.88rem; text-align: center; border: none; cursor: pointer; display: inline-block; }
+.btn-call { background: var(--gold); color: var(--navy); }
+.btn-wa { background: var(--wa); color: white; }
+.btn-consult { grid-column: span 2; background: white; color: var(--navy); }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: white; margin: -24px 16px 16px; padding: 14px 6px; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center; max-width: 600px; margin-left: auto; margin-right: auto; }
+.stats h4 { color: var(--navy); font-size: 1.05rem; font-weight: 800; }
+.stats span { color: #64748b; font-size: 0.72rem; display: block; }
+.container { padding: 8px 16px; max-width: 620px; margin: 0 auto; }
+.sec-title { color: var(--navy); font-size: 1.12rem; font-weight: bold; margin: 20px 0 10px; border-left: 4px solid var(--gold); padding-left: 10px; }
+.card { background: white; padding: 14px; border-radius: 12px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.card p { color: #475569; font-size: 0.84rem; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.srv-box { background: #143d73; padding: 12px; border-radius: 10px; border: 1.5px solid #0a2342; border-bottom: 4px solid var(--gold); cursor: pointer; }
+.srv-box h4 { color: var(--gold); font-size: 0.88rem; margin-bottom: 3px; }
+.srv-box p { color: #ffffff; font-size: 0.76rem; }
+.form-box { background: white; padding: 16px; border-radius: 14px; border-top: 4px solid var(--gold); box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+.fg { margin-bottom: 10px; }
+.fg label { display: block; font-weight: bold; color: var(--navy); font-size: 0.82rem; margin-bottom: 4px; }
+.fg input, .fg select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem; background: white; }
+.sub-btn { width: 100%; background: var(--navy); color: var(--gold); border: none; padding: 13px; font-weight: bold; border-radius: 10px; font-size: 0.95rem; cursor: pointer; margin-top: 4px; }
+.res-box { background: #f8fafc; border: 1.5px dashed var(--blue); border-radius: 10px; padding: 12px; margin: 10px 0; text-align: center; }
+.res-val { font-size: 1.35rem; font-weight: 800; color: #15803d; margin-top: 4px; }
+footer { background: var(--navy); color: #cbd5e1; text-align: center; padding: 22px 14px; margin-top: 24px; font-size: 0.84rem; border-top: 3px solid var(--gold); }
+.bar { position: fixed; bottom: 0; left: 0; right: 0; background: white; padding: 8px 14px; display: flex; gap: 10px; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); z-index: 99; }
+.bar a { flex: 1; text-align: center; padding: 10px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 0.9rem; }
+.en { display: none !important; }
 </style>
+</head>
 <body>
+
 <header>
     <div class="brand">
-        <img src="AshokKumar.jpeg" alt=AshokKumar" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #f5b942;">
+        <img src="AshokKumar.jpeg" alt="AshokKumar" class="logo-badge">
         <div>
-            <h1>Ashok Kumar</h1>
-            <span class="hi">LIC ZM Club मेंबर • रांची</span>
-            <span class="en">LIC ZM Club Member • Ranchi</span>
+            <h1>Ashok Kumar Financial</h1>
+            <span class="hi">LIC ZM Club • 23+ वर्षों का अनुभव</span>
+            <span class="en">LIC ZM Club • 23+ Yrs Experience</span>
         </div>
     </div>
     <button class="lang-btn" onclick="toggleLang()">हिन्दी / EN</button>
 </header>
 
 <section class="hero">
-    <img src="AshokKumar.jpeg" alt="Ashok Kumar" style="width:105px; height:105px;border-radius:50%;object-fit:cover;border:3px sold #f5b942;display:block;margin:0 auto 12px;">
-    <div class="badge">🏆 Zonal Manager (ZM) Club Member • All India Service</div>
-    <h2 class="hi">आपके परिवार की आर्थिक सुरक्षा का भरोसेमंद साथी</h2>
-    <p class="hi">23+ वर्षों के अनुभव और 1303+ संतुष्ट पॉलिसीधारकों के विश्वास के साथ संपूर्ण बीमा एवं वित्तीय समाधान।</p>
-    <h2 class="en">Trusted Partner for Your Family's Financial Security</h2>
-    <p class="hi">संपूर्ण भारत (All India) में घर बैठे ऑनलाइन LIC पॉलिसी, बच्चों की उच्च शिक्षा और शादी के लिए, गारंटीड पेंशन और पॉलिसी सर्विसिंग के लिए जुड़ें।</p>
-    <div class="btns">
-        <a href="whatsapp://send?phone=919905130473&text=Hello%20Ashok%20Ji" class="btn btn-wa">💬 WhatsApp</a>
+    <img src="AshokKumar.jpeg" alt="AshokKumar" class="hero-img">
+    <div class="tag-pill">🏆 LIC Zonal Manager (ZM) Club Member</div>
+    <h2 class="hi">सुरक्षित भविष्य, खुशहाल परिवार — हर कदम पर आपका भरोसेमंद सारथी</h2>
+    <h2 class="en">Securing Dreams, Protecting Families — Your Trusted LIC Advisor</h2>
+    <p class="hi">संपूर्ण भारत (All India) में 23+ वर्षों के अनुभव और 1303+ संतुष्ट पॉलिसीधारकों के विश्वास के साथ संपूर्ण बीमा एवं वित्तीय समाधान।</p>
+    <p class="en">Complete life insurance, pension, child education, and wealth solutions across India backed by 23+ years of trust.</p>
+    <div class="hero-btns">
         <a href="tel:+919905130473" class="btn btn-call">📞 Call Now</a>
-        <button onclick="shareCard()" class="btn btn-share">📤 <span class="hi">क्लाइंट को मेरा कार्ड भेजें (Share)</span><span class="en">Share Digital Card</span></button>
+        <a href="whatsapp://send?phone=919905130473&text=Hello%20Ashok%20Ji" class="btn btn-wa">💬 WhatsApp</a>
+        <a href="#leadForm" class="btn btn-consult">📅 <span class="hi">निःशुल्क परामर्श बुक करें</span><span class="en">Get Free Consultation</span></a>
     </div>
 </section>
 
 <div class="stats">
-    <div><h4>ZM Club</h4><span class="hi">प्रतिष्ठित सलाहकार</span><span class="en">Elite Advisor</span></div>
-    <div><h4>100%</h4><span class="hi">क्लेम सहायता</span><span class="en">Claim Support</span></div>
-    <div><h4>All India</h4><span class="hi">ऑनलाइन LIC सेवा</span><span class="en">Pan-India Service</span></div>
+    <div><h4>23+ Yrs</h4><span class="hi">समृद्ध अनुभव</span><span class="en">Experience</span></div>
+    <div><h4>1303+</h4><span class="hi">संतुष्ट परिवार</span><span class="en">Happy Clients</span></div>
+    <div><h4>All India</h4><span class="hi">डिजिटल सेवा</span><span class="en">Pan-India Service</span></div>
 </div>
 
 <div class="container">
-    <div class="sec-title"><span class="hi">प्रमुख LIC योजनाएं</span><span class="en">Popular LIC Plans</span></div>
-    <div class="card">
-        <div class="sec-title">👉 <span class="hi">प्रमुख योजनाएं एवं सेवाएं (बाईं ओर स्लाइड करें ➔)</span><span class="en">All LIC Plans (Swipe Left ➔)</span></div>
-        <div id="planSlider" style="display:flex; overflow-x:auto; gap:12px; padding:4px 2px 12px; scroll-snap-type:x mandatory;"></div>
-    </div>
-    <div class="sec-title">🛠️ <span class="hi">Existing Customer Service & Digital Catalog</span><span class="en">Customer Service & Digital Catalog</span></div>
-    <div class="grid-2">
 
-        <div onclick="window.open('https://drive.google.com/drive/folders/1WHGzX674Dnx3_w01mdUfR3MkYypVc1hz', '_blank')" class="srv-box" style="cursor:pointer; background:#143d73 !important; border:1.5px solid #0a2342; border-bottom:4px solid #f5b942;">
-            <h4 style="color:#f5b942;">📚 LIC Digital Catalog</h4>
-            <p style="color:#ffffff;">सभी प्लान्स व ब्रोशर गैलरी देखें।</p>
-            </div>
-
-            <div onclick="window.open('https://licindia.in', '_blank')" class="srv-box" style="cursor:pointer; background:#143d73 !important; border:1.5px solid #0a2342; border-bottom:4px solid #f5b942; box-shadow:0 4px 10px rgba(10,35,66,0.25);">
-                <h4 style="color:#f5b942;">📄 पॉलिसी स्टेटस व रसीद</h4>
-                <p style="color:#ffffff;">स्टेटस व प्रीमियम सर्टिफिकेट।</p>
-            </div>
-
-            <div onclick="srvWA('Policy Revival / Nominee / Claim')" class="srv-box" style="cursor:pointer; background:#143d73 !important; border:1.5px solid #0a2342; border-bottom:4px solid #f5b942; box-shadow:0 4px 10px rgba(10,35,66,0.25);">
-                <h4 style="color:#f5b942;">🔄 रिवाइवल व क्लेम मदद</h4>
-                <p style="color:#ffffff;">100% घर बैठे सर्विस सहायता।</p>
-            </div>
+    <!-- 24x7 Digital Branding Platform Card -->
+    <div class="sec-title">🌐 <span class="hi">Digital Branding Platform & 24×7 Connectivity</span><span class="en">24×7 Digital Branding</span></div>
+    <div class="card" style="background: linear-gradient(135deg, #0a2342, #143d73); color: white; border: 1.5px solid #f5b942;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span style="background:#25D366; color:white; font-size:0.72rem; font-weight:bold; padding:3px 10px; border-radius:20px;">🟢 24×7 Online & Available</span>
+            <span style="color:#f5b942; font-size:0.78rem; font-weight:bold;">Pan-India Digital Desk</span>
         </div>
-
-
-    <div class="sec-title"><span class="hi">मुफ्त कोटेशन प्राप्त करें</span><span class="en">Get Free Policy Quote</span></div>
-    <div class="form-box">
-        <form name="lic-customer-leads" method="POST" data-netlify="true" onsubmit="sendWA(event)">
-            <input type="hidden" name="form-name" value="lic-customer-leads">
-            <div class="fg"><label>आपका नाम (Name) *</label><input type="text" name="Customer_Name" id="cName" required placeholder="Ramesh Kumar"></div>
-            <div class="fg"><label>मोबाइल नंबर (Mobile) *</label><input type="tel" name="Mobile_Number" id="cPhone" required placeholder="9876543210"></div>
-            <div class="fg"><label>आपका शहर (City) *</label><input type="text" name="City" id="cCity" required placeholder="Ranchi / Delhi / Patna"></div>
-            <div style="display:grid; grid-template-columns: 1.4fr 0.6fr; gap:8px;">
-                <div class="fg">
-                    <label>जन्मतिथि (Date of Birth) *</label>
-                    <input type="date" name="DOB" id="cDob" required onchange="calcFormAge()">
-                </div>
-                <div class="fg">
-                    <label>उम्र (Age)</label>
-                    <input type="number" name="Age" id="cAge" readonly placeholder="Auto" style="background:#e2e8f0; font-weight:bold; text-align:center;">
-                </div>
-            </div>
-            <div class="fg"><label>प्लान की जरूरत</label><input type="text" name="Plan_Goal" id="cGoal" required placeholder="शिक्षा / पेंशन / टर्म प्लान"></div>
-            <button type="submit" class="sub-btn">WhatsApp पर कोटेशन पाएं ➔</button>
+        <h3 style="color:#f5b942; font-size:1.05rem; margin-bottom:6px;">24×7 त्वरित संपर्क एवं लीड पोर्टल</h3>
+        <form onsubmit="submitQuickBrandLead(event)" style="background:rgba(255,255,255,0.08); padding:10px; border-radius:10px; border:1px solid rgba(245,185,66,0.3); margin-bottom:10px;">
+            <input type="text" id="qbName" required placeholder="1. आपका पूरा नाम *" style="width:100%; padding:9px; border-radius:7px; border:none; margin-bottom:8px; font-size:0.85rem;">
+            <input type="tel" id="qbPhone" required placeholder="2. मोबाइल नंबर *" style="width:100%; padding:9px; border-radius:7px; border:none; margin-bottom:8px; font-size:0.85rem;">
+            <select id="qbNeed" style="width:100%; padding:9px; border-radius:7px; border:none; margin-bottom:8px; font-size:0.85rem; background:white;">
+                <option value="New LIC Policy Quote">नई LIC पॉलिसी कोटेशन</option>
+                <option value="Child Education / Marriage">बच्चों की शिक्षा / शादी प्लान</option>
+                <option value="Retirement Pension">आजीवन रिटायरमेंट पेंशन</option>
+                <option value="Term Insurance Cover">परिवार सुरक्षा (Term Plan)</option>
+                <option value="Policy Revival / Claim Help">पुरानी पॉलिसी रिवाइवल / क्लेम सहायता</option>
+            </select>
+            <button type="submit" class="btn btn-call" style="width:100%; font-size:0.88rem; padding:10px;">🚀 24×7 तुरंत सलाह पाएं ➔</button>
         </form>
-    </div>
-</div>
-<div class="sec-title"><span class="hi">मेरा डिजिटल QR Code</span><span class="en">My Digital QR Code</span></div>
-<div class="form-box" style="text-align:center;">
-    <p style="font-size:0.85rem; color:#64748b; margin-bottom:12px;">
-        <span class="hi">मेरी वेबसाइट खोलने के लिए मोबाइल कैमरे से स्कैन करें</span>
-        <span class="en">Scan with phone camera to open my website</span>
-    </p>
-    <img src="qrcode_ashokkumarlic.github.io.png" alt="Website QR Code" style="width:185px; height:185px; border:4px solid var(--navy); border-radius:12px; padding:6px; background:white;">
-    <br><br>
-    <a href="qrcode_ashokkumarlic.github.io.png" download="Ashok_Kumar_LIC_QR.png" class="btn btn-call" style="display:inline-block; width:85%;">
-        ⬇️ QR Code डाउनलोड करें
-    </a>
-</div>
-<div class="sec-title"><span class="hi">स्मार्ट LIC वित्तीय कैलकुलेटर (3-in-1)</span><span class="en">Smart LIC Financial Calculators</span></div>
-<div class="form-box" style="border-top: 4px solid var(--gold); padding: 14px;">
-
-    <!-- 3 Calculator Tabs -->
-    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; margin-bottom:14px;">
-        <button type="button" id="tabHlv" onclick="document.getElementById('boxHlv').style.display='block';document.getElementById('boxChild').style.display='none';document.getElementById('boxRet').style.display='none';this.style.background='#0a2342';this.style.color='#f5b942';document.getElementById('tabChild').style.background='#e2e8f0';document.getElementById('tabChild').style.color='#0a2342';document.getElementById('tabRet').style.background='#e2e8f0';document.getElementById('tabRet').style.color='#0a2342';" style="background:#0a2342; color:#f5b942; border:none; padding:9px 4px; border-radius:8px; font-weight:bold; font-size:0.78rem; cursor:pointer;">🛡️ HLV सुरक्षा</button>
-
-        <button type="button" id="tabChild" onclick="document.getElementById('boxHlv').style.display='none';document.getElementById('boxChild').style.display='block';document.getElementById('boxRet').style.display='none';this.style.background='#0a2342';this.style.color='#f5b942';document.getElementById('tabHlv').style.background='#e2e8f0';document.getElementById('tabHlv').style.color='#0a2342';document.getElementById('tabRet').style.background='#e2e8f0';document.getElementById('tabRet').style.color='#0a2342';" style="background:#e2e8f0; color:#0a2342; border:none; padding:9px 4px; border-radius:8px; font-weight:bold; font-size:0.78rem; cursor:pointer;">🎓 शिक्षा/शादी</button>
-
-        <button type="button" id="tabRet" onclick="document.getElementById('boxHlv').style.display='none';document.getElementById('boxChild').style.display='none';document.getElementById('boxRet').style.display='block';this.style.background='#0a2342';this.style.color='#f5b942';document.getElementById('tabHlv').style.background='#e2e8f0';document.getElementById('tabHlv').style.color='#0a2342';document.getElementById('tabChild').style.background='#e2e8f0';document.getElementById('tabChild').style.color='#0a2342';" style="background:#e2e8f0; color:#0a2342; border:none; padding:9px 4px; border-radius:8px; font-weight:bold; font-size:0.78rem; cursor:pointer;">👴 रिटायरमेंट</button>
-    </div>
-    <!-- 1. Editable HLV Calculator -->
-    <div id="boxHlv">
-        <div class="fg"><label>आपकी वर्तमान उम्र (वर्ष लिखें):</label><input type="number" id="hlvAge" value="32" min="18" max="65" oninput="calcAll()"></div>
-        <div class="fg"><label>वार्षिक आय ₹ (खुद लिखें):</label><input type="number" id="hlvInc" value="600000" step="10000" oninput="calcAll()"></div>
-        <div class="fg"><label>मौजूदा बीमा कवर / बचत ₹:</label><input type="number" id="hlvEx" value="200000" step="10000" oninput="calcAll()"></div>
-        <div style="background:#fef2f2; border:1.5px dashed #dc2626; border-radius:10px; padding:10px; margin:10px 0; text-align:center;">
-            <span style="font-size:0.8rem; color:#991b1b; font-weight:bold;">आवश्यक अतिरिक्त जीवन बीमा कवर (HLV):</span>
-            <div id="hlvResult" style="font-size:1.4rem; font-weight:800; color:#dc2626;">₹88,00,000</div>
-        </div>
-        <button type="button" onclick="window.location.href='whatsapp://send?phone=919905130473&text='+encodeURIComponent('Hello Ashok Ji, Retirement Result:\nAge: '+document.getElementById('retAge').value+' Yrs\nMonthly Saving: Rs.'+document.getElementById('retSave').value+'\nEst. Pension: '+document.getElementById('retPension').innerText+'\nPlease share best LIC Pension Plan.')" class="sub-btn">रिटायरमेंट पेंशन प्लान पूछें ➔</button>
-    </div>
-
-    <!-- 2. Editable Child Education & Marriage Calculator -->
-    <div id="boxChild" style="display:none;">
-        <div class="fg"><label>बच्चे की वर्तमान उम्र (वर्ष लिखें):</label><input type="number" id="childAge" value="3" min="0" max="17" oninput="calcAll()"></div>
-        <div class="fg"><label>फंड किस उम्र में चाहिए (जैसे 18, 21, 25):</label><input type="number" id="targetAge" value="21" min="15" max="30" oninput="calcAll()"></div>
-        <div class="fg"><label>अनुमानित लक्ष्य राशि ₹ (खुद लिखें):</label><input type="number" id="goalAmt" value="1500000" step="50000" oninput="calcAll()"></div>
-        <div style="background:#f0f9ff; border:1.5px dashed #0284c7; border-radius:10px; padding:10px; margin:10px 0; text-align:center;">
-            <span style="font-size:0.8rem; color:#0369a1; font-weight:bold;">अनुमानित मासिक बचत (अमृत बाल / जीवन तरुण):</span>
-            <div id="childMonthly" style="font-size:1.4rem; font-weight:800; color:#0369a1;">₹4,200 / माह</div>
-        </div>
-        <button type="button" onclick="window.location.href='whatsapp://send?phone=919905130473&text='+encodeURIComponent('Hello Ashok Ji, Child Plan Quote:\nChild Age: '+document.getElementById('childAge').value+' Yrs\nTarget Age: '+document.getElementById('targetAge').value+' Yrs\nGoal: Rs.'+document.getElementById('goalAmt').value+'\nEst. Monthly: '+document.getElementById('childMonthly').innerText+'\nPlease share best LIC Child Plan.')" class="sub-btn">बच्चे का LIC कोटेशन पाएं ➔</button>
-    </div>
-
-    <!-- 3. Editable Retirement Pension Calculator -->
-    <div id="boxRet" style="display:none;">
-        <div class="fg"><label>आपकी वर्तमान उम्र (वर्ष लिखें):</label><input type="number" id="retAge" value="35" min="18" max="60" oninput="calcAll()"></div>
-        <div class="fg"><label>आप हर महीने कितना बचा सकते हैं ₹:</label><input type="number" id="retSave" value="5000" step="500" oninput="calcAll()"></div>
-        <div style="background:#f0fdf4; border:1.5px dashed #15803d; border-radius:10px; padding:10px; margin:10px 0; text-align:center;">
-            <span style="font-size:0.8rem; color:#166534; font-weight:bold;">60 वर्ष के बाद आजीवन वार्षिक पेंशन (अनुमानित)*:</span>
-            <div id="retPension" style="font-size:1.4rem; font-weight:800; color:#15803d;">₹1,45,000 / वर्ष</div>
-            <span style="font-size:0.7rem; color:#64748b;">*जीवन उमंग / जीवन उत्सव के अनुमानित लाभ पर आधारित</span>
-        </div>
-        <button type="button" onclick="window.location.href='whatsapp://send?phone=919905130473&text='+encodeURIComponent('Hello Ashok Ji, Retirement Quote:\nAge: '+document.getElementById('retAge').value+' Yrs\nMonthly Saving: Rs.'+document.getElementById('retSave').value+'\nEst. Pension: '+document.getElementById('retPension').innerText+'\nPlease share best LIC Pension Plan.')" class="sub-btn">रिटायरमेंट पेंशन प्लान पूछें ➔</button>
-    </div>
-    <!-- Official LIC Online Calculator Direct Link -->
-    <div style="margin-top:12px; padding-top:10px; border-top:1px solid #e2e8f0; text-align:center;">
-        <a href="https://licindia.in" target="_blank" style="color:var(--blue); font-size:0.82rem; font-weight:bold; text-decoration:underline;">
-        </a>
-    </div>
-
-</div>
-
-
-<a href="https://licindia.in" target="_blank" class="srv" style="text-decoration:none;display:block;">
-    <h4>📄 <span class="hi">पॉलिसी स्टेटस देखें</span><span class="en">Policy Status</span></h4>
-    <p><span class="hi">रसीद व पॉलिसी विवरण डाउनलोड करें।</span><span class="en">Download receipt & policy details.</span></p>
-</a>
-</div>
-</div>
-
-<!-- 👇 ठीक यहाँ (QR Code के बाद और footer के ऊपर) Testimonials पेस्ट करें 👇 -->
-
-<div class="sec-title"><span class="hi">संतुष्ट ग्राहकों के अनुभव (All India)</span><span class="en">Happy Client Reviews (Pan-India)</span></div>
-
-<div class="card" style="border-left: 4px solid var(--gold);">
-    <div style="color:#f59e0b; font-size:0.9rem; margin-bottom:4px;">★★★★★ <span style="color:#64748b; font-size:0.75rem;">(Child Education Plan)</span></div>
-    <p style="font-style:italic; color:#1e293b; margin-bottom:6px;">
-        <span class="hi">"अशोक जी की सलाह से मैंने अपने बेटे की उच्च शिक्षा के लिए LIC प्लान लिया। इनका व्यवहार बहुत ही विनम्र है और समय पर हर जानकारी देते हैं।"</span>
-        <span class="en">"With Ashok Ji's guidance, I took an LIC plan for my son's higher education. Very polite and always provides timely updates."</span>
-    </p>
-    <strong style="color:var(--navy); font-size:0.85rem;">— राजेश महतो, रांची (झारखंड)</strong>
-</div>
-
-<div class="card" style="border-left: 4px solid var(--gold);">
-    <div style="color:#f59e0b; font-size:0.9rem; margin-bottom:4px;">★★★★★ <span style="color:#64748b; font-size:0.75rem;">(Online Policy & Claim)</span></div>
-    <p style="font-style:italic; color:#1e293b; margin-bottom:6px;">
-        <span class="hi">"दिल्ली में रहते हुए भी अशोक जी ने ऑनलाइन प्रक्रिया (ANANDA) से मेरी नई पॉलिसी और पुरानी पॉलिसी का NEFT अपडेट घर बैठे पूरा करवा दिया। बेहतरीन सेवा!"</span>
-        <span class="en">"Even while staying in Delhi, Ashok Ji completed my new policy via LIC ANANDA and updated my NEFT details smoothly from home."</span>
-    </p>
-    <strong style="color:var(--navy); font-size:0.85rem;">— डॉ. सुनीता वर्मा, नई दिल्ली</strong>
-</div>
-
-<div class="card" style="border-left: 4px solid var(--gold);">
-    <div style="color:#f59e0b; font-size:0.9rem; margin-bottom:4px;">★★★★★ <span style="color:#64748b; font-size:0.75rem;">(Retirement Pension)</span></div>
-    <p style="font-style:italic; color:#1e293b; margin-bottom:6px;">
-        <span class="hi">"रिटायरमेंट पेंशन और टैक्स बचत के लिए सबसे भरोसेमंद LIC सलाहकार। बिना किसी उलझन के सही प्लान समझाया।"</span>
-        <span class="en">"Most trusted LIC advisor for retirement pension and tax saving. Explained the right plan clearly without any confusion."</span>
-    </p>
-    <strong style="color:var(--navy); font-size:0.85rem;">— अनिल कुमार सिंह, बेंगलुरु / जमशेदपुर</strong>
-</div>
-<div style="text-align:center; margin-top:12px;">
-    <a href="whatsapp://send?phone=919905130473&text=Hello%20Ashok%20Ji,%20I%20want%20to%20share%20my%20review%20about%20your%20LIC%20service:%20" class="btn btn-call" style="display:inline-block; width:100%;">
-        ✍️ <span class="hi">अपना रिव्यू भेजें (Write a Review)</span><span class="en">Write a Review on WhatsApp</span>
-    </a>
-</div>
-
-</div>
-<div class="sec-title"><span class="hi">LIC ऑनलाइन सेवा एवं प्लान्स</span><span class="en">LIC Direct Pay & Products</span></div>
-<div class="srv-grid">
-    <a href="https://licindia.in" target="_blank" class="btn btn-call" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:14px 8px;">
-        <span style="font-size:1.3rem;">💳</span>
-        <span class="hi" style="margin-top:4px;">LIC Direct Pay</span>
-        <span class="en" style="margin-top:4px;">LIC Direct Pay</span>
-        <span style="font-size:0.7rem; font-weight:normal; margin-top:2px;">(प्रीमियम भुगतान)</span>
-    </a>
-
-    <a href="https://ebiz.licindia.in/D2CPM/#Products" target="_blank" class="btn" style="background:var(--navy); color:white; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:14px 8px;">
-        <span style="font-size:1.3rem;">📋</span>
-        <span class="hi" style="margin-top:4px;">LIC All Products</span>
-        <span class="en" style="margin-top:4px;">LIC All Products</span>
-        <span style="font-size:0.7rem; font-weight:normal; color:var(--gold); margin-top:2px;">(सभी प्लान देखें)</span>
-    </a>
-</div>
-
-<footer>
-    <b>Ashok Kumar</b><br>
-    <span style="color:var(--gold);">LIC Insurance Advisor (ZM Club Member)</span><br>
-    <strong>Agent Code: 04201561 | DO Code: 341227</strong><br>
-    📍 Kanke, Sukurhutu, PS Kanke, Dist. Ranchi, Jharkhand<br>
-    📞 +91 9905130473 | +91 8789829272
-    <div style="margin-top:10px; padding-top:8px; border-top:1px solid rgba(255,255,255,0.2);">
-        <span style="font-size:0.8rem; color:var(--gold);">👁️ कुल विज़िटर्स (Total Visitors): </span>
-        <b id="visCount" style="color:white; font-size:0.95rem;">Loading...</b>
-    </div>
-</footer>
-
-<div class="bar">
-    <a href="tel:+919905130473" style="background:var(--gold);color:var(--navy);">📞 Call: 9905130473</a>
-    <a href="whatsapp://send?phone=919905130473&text=Hello%20Ashok%20Ji" style="background:var(--wa);color:white;">💬 WhatsApp</a>
-</div>
-<script>
-    let lang = 'hi';
-    const myPhone = "919905130473";
-    const mySite = "https://https://kumaryouraj-blip.github.io/ashok-lic/.netlify.app";
-
-    // 1. Language Switcher
-    function toggleLang() {
-        document.querySelectorAll('.hi').forEach(e => e.style.display = lang === 'hi' ? 'none' : 'inline-block');
-        document.querySelectorAll('.en').forEach(e => e.style.display = lang === 'hi' ? 'inline-block' : 'none');
-        lang = lang === 'hi' ? 'en' : 'hi';
-    }
-
-    // 2. Auto Age from Date of Birth
-    function calcFormAge() {
-        const dobInput = document.getElementById('cDob');
-        const ageInput = document.getElementById('cAge');
-        if (!dobInput || !dobInput.value || !ageInput) return;
-        const dob = new Date(dobInput.value);
-        const today = new Date();
-        let age = today.getFullYear() - dob.getFullYear();
-        const m = today.getMonth() - dob.getMonth();
-        if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
-        ageInput.value = Math.max(0, age);
-    }
-
-    // 3. Main Quotation Form WhatsApp Button
-    function sendWA(e) {
-        if (e) e.preventDefault();
-        const n = document.getElementById('cName') ? document.getElementById('cName').value : "";
-        const p = document.getElementById('cPhone') ? document.getElementById('cPhone').value : "";
-        const city = document.getElementById('cCity') ? document.getElementById('cCity').value : "";
-        const dob = document.getElementById('cDob') ? document.getElementById('cDob').value : "";
-        const a = document.getElementById('cAge') ? document.getElementById('cAge').value : "";
-        const g = document.getElementById('cGoal') ? document.getElementById('cGoal').value : "";
-        const text = "Hello Ashok Ji, LIC Quote Request:\nName: " + n + "\nMobile: " + p + "\nCity: " + city + "\nDOB: " + dob + " (Age: " + a + " Yrs)\nGoal: " + g;
-        window.location.href = "whatsapp://send?phone=" + myPhone + "&text=" + encodeURIComponent(text);
-    }
-
-    // 4. Share Digital Card Button
-    function shareCard() {
-        const u1 = "https://ashokkumarlic";
-        const u2 = ".github.io/ashok-kumar-lic/";
-        const newLink = u1 + u2;
-        const card = "🌐 *Ashok Kumar — LIC Insurance Advisor*\n🏆 ZM Club Member | 23+ Yrs Experience | 1303+ Happy Clients\n\n🔗 Visit Digital Portal: " + newLink + "\n\nServices: New LIC Policy, Revival, Nominee & Claim Support\nAddress: Kanke, Sukurhutu, Ranchi\nCall / WhatsApp: 9905130473 / 8789829272";
-        window.location.href = "whatsapp://send?text=" + encodeURIComponent(card);
-    }
-    const shareBrandCard = shareCard;
-
-    // 5. All 3 Calculators (HLV, Child, Retirement)
-    function calcAll() {
-        if (document.getElementById('hlvAge')) {
-            const hAge = parseFloat(document.getElementById('hlvAge').value) || 0;
-            const hInc = parseFloat(document.getElementById('hlvInc').value) || 0;
-            const hEx = parseFloat(document.getElementById('hlvEx').value) || 0;
-            const mult = Math.min(20, Math.max(5, Math.round(Math.max(5, 60 - hAge) * 0.6)));
-            const hNeeded = Math.max(0, (hInc * mult) - hEx);
-            document.getElementById('hlvResult').innerText = "₹" + hNeeded.toLocaleString('en-IN');
-        }
-        if (document.getElementById('childAge')) {
-            const cAge = parseFloat(document.getElementById('childAge').value) || 0;
-            const tAge = parseFloat(document.getElementById('targetAge').value) || 21;
-            const gAmt = parseFloat(document.getElementById('goalAmt').value) || 0;
-            const yrs = Math.max(5, tAge - cAge);
-            const r = 0.068 / 12, m = yrs * 12;
-            const cMonthly = gAmt > 0 ? Math.round((gAmt * r) / (Math.pow(1 + r, m) - 1)) : 0;
-            document.getElementById('childMonthly').innerText = "₹" + cMonthly.toLocaleString('en-IN') + " / माह";
-        }
-        if (document.getElementById('retAge')) {
-            const rAge = parseFloat(document.getElementById('retAge').value) || 35;
-            const rSave = parseFloat(document.getElementById('retSave').value) || 0;
-            const rYrs = Math.max(5, 60 - rAge);
-            const corpus = rSave * 12 * rYrs * 1.65;
-            const annualPension = Math.round(corpus * 0.08);
-            document.getElementById('retPension').innerText = "₹" + annualPension.toLocaleString('en-IN') + " / वर्ष";
-        }
-    }
-    calcAll();
-
-    // 6. Visitor Counter (Instant Load without Hanging)
-    (function() {
-        const vc = document.getElementById("visCount");
-        if (!vc) return;
-        let localHits = parseInt(localStorage.getItem("ashok_visits") || "1284") + 1;
-        localStorage.setItem("ashok_visits", localHits);
-        vc.innerText = localHits.toLocaleString('en-IN');
-        const allLicPlans = [
-        { tag: "👴 Lifetime Income", name: "LIC जीवन उत्सव & Utsav Single", info: "• रेगुलर व सिंगल प्रीमियम विकल्प<br>• भुगतान के बाद जीवन भर 10% गारंटीड आय" },
-        { tag: "🎓 Child Future", name: "LIC अमृत बाल & जीवन तरुण", info: "• बच्चों की उच्च शिक्षा व शादी फंड<br>• गारंटीड एडिशन व मनी-बैक सुविधा" },
-        { tag: "👶 Child Money Back", name: "New Children's Money Back (932)", info: "• 18, 20 और 22 वर्ष की उम्र में मनी-बैक<br>• 25 वर्ष की आयु पर बोनस सहित मैच्योरिटी" },
-        { tag: "🎯 Goal Plan", name: "LIC जीवन लक्ष्य (Plan 733)", info: "• कन्यादान व बच्चों के लक्ष्य हेतु सर्वश्रेष्ठ<br>• अनहोनी पर प्रीमियम माफ + सालाना आय" },
-        { tag: "🌟 Whole Life", name: "LIC जीवन आनंद (Plan 715)", info: "• मैच्योरिटी पर बड़ा एकमुश्त फंड<br>• भुगतान के बाद भी जीवन भर बीमा कवर जारी" },
-        { tag: "💰 High Return", name: "LIC जीवन लाभ & Bima Jyoti", info: "• सीमित वर्ष प्रीमियम, बड़ा टैक्स-फ्री फंड<br>• सुरक्षित बचत व परिवार सुरक्षा" },
-        { tag: "💎 Platinum Plan", name: "LIC बीमा प्लैटिनम (Bima Platinum)", info: "• आकर्षक गारंटीड लाभ व सुरक्षा<br>• मध्यम व उच्च आय वर्ग हेतु विशेष प्लान" },
-        { tag: "💵 Money Back", name: "Money Back Plan 720 & 721", info: "• 20 वर्ष (720) व 25 वर्ष (721) अवधि<br>• हर 5 साल में नियमित कैश-बैक लाभ" },
-        { tag: "🛡️ Pure Protection", name: "Bima Kavach & Yuva Term", info: "• कम प्रीमियम में ₹50 लाख से ₹5 करोड़+ कवर<br>• परिवार की संपूर्ण आर्थिक सुरक्षा" },
-        { tag: "👴 Immediate Pension", name: "Jeevan Akshay VII & Smart Pension", info: "• एकमुश्त निवेश पर तुरंत पेंशन शुरू<br>• आजीवन गारंटीड ब्याज दर" },
-        { tag: "⏳ Deferred Pension", name: "New Jeevan Shanti & Dhara II", info: "• भविष्य की पेंशन आज ही लॉक करें<br>• सिंगल व जॉइंट लाइफ पेंशन विकल्प" },
-        { tag: "📈 ULIP Wealth", name: "Index Plus, SIIP & Nivesh Plus", info: "• शेयर बाजार (NIFTY 50) ग्रोथ + बीमा कवर<br>• गारंटीड एडिशन व टैक्स-फ्री फंड लाभ" },
-        { tag: "🚀 ULIP Protection", name: "Protection Plus & New Pension Plus", info: "• उच्च जीवन सुरक्षा के साथ वेल्थ क्रिएशन<br>• रिटायरमेंट कॉर्पस बनाने हेतु बेहतरीन" },
-        { tag: "🤝 Micro Insurance", name: "LIC जन सुरक्षा (Jan Suraksha)", info: "• कम बजट में हर परिवार के लिए सरल बीमा<br>• आसान किस्तों में सुरक्षित बचत" },
-        { tag: "🏥 Health & Cancer", name: "New Cancer Cover & Health Shield", info: "• गंभीर बीमारी व कैंसर इलाज हेतु एकमुश्त राशि<br>• अस्पताल खर्च व स्वास्थ्य सुरक्षा कवच" }
-    ];
-
-    const sliderBox = document.getElementById("planSlider");
-    if (sliderBox) {
-        sliderBox.innerHTML = allLicPlans.map(p => `
-            <div style="min-width:255px; background:linear-gradient(135deg,#0a2342,#143d73); color:white; padding:15px; border-radius:14px; border-bottom:4px solid #f5b942; scroll-snap-align:start; display:flex; flex-direction:column; justify-content:space-between;">
-                <div>
-                    <span style="background:#f5b942; color:#0a2342; font-size:0.7rem; font-weight:bold; padding:2px 8px; border-radius:10px;">${p.tag}</span>
-                    <h3 style="color:#f5b942; margin:8px 0 6px; font-size:1rem;">${p.name}</h3>
-                    <p style="font-size:0.8rem; color:#e2e8f0; margin-bottom:10px; line-height:1.45;">${p.info}</p>
-                </div>
-                <a href="whatsapp://send?phone=919905130473&text=${encodeURIComponent('Hello Ashok Ji, Please share details & quotation for: ' + p.name)}" style="display:block; background:#25D366; color:white; text-align:center; padding:8px; border-radius:8px; text-decoration:none; font-weight:bold; font-size:0.82rem;">💬 कोटेशन पाएं</a>
-            </div>
-        `).join("");
-    }function sendWA(e) {
-        if (e) e.preventDefault();
-        const getVal = (id1, id2) => (document.getElementById(id1) && document.getElementById(id1).value) || (document.getElementById(id2) && document.getElementById(id2).value) || "";
-        const n = getVal('cName', 'lName');
-        const p = getVal('cPhone', 'lPhone');
-        const city = getVal('cCity', 'lOcc');
-        const a = getVal('cAge', 'lAge');
-        const g = getVal('cGoal', 'lPlan');
-        const text = "Hello Ashok Ji, LIC Quote Request:\nName: " + n + "\nMobile: " + p + "\nCity/Occ: " + city + "\nAge: " + a + " Yrs\nPlan Needed: " + g;
-        window.location.href = "whatsapp://send?phone=919905130473&text=" + encodeURIComponent(text);
-    }
-    })();
-</script>
-<!-- Floating 24x7 AI Insurance Assistant (Works across all sections) -->
-<button onclick="document.getElementById('aiChatModal').style.display='flex'" style="position:fixed; bottom:68px; right:16px; background:linear-gradient(135deg,#0a2342,#143d73); color:#f5b942; border:2px solid #f5b942; border-radius:30px; padding:10px 16px; font-weight:bold; font-size:0.85rem; box-shadow:0 4px 15px rgba(0,0,0,0.3); cursor:pointer; z-index:999;">
-    🤖 AI से पूछें (Ask AI)
-</button>
-
-<div id="aiChatModal" onclick="if(event.target===this)this.style.display='none'" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:1000; align-items:flex-end; justify-content:center; padding:12px;">
-    <div style="background:white; width:100%; max-width:440px; border-radius:18px; overflow:hidden; border-top:4px solid #f5b942; box-shadow:0 10px 25px rgba(0,0,0,0.3);">
-        <div style="background:#0a2342; color:white; padding:12px 16px; display:flex; justify-content:space-between; align-items:center;">
-            <div>
-                <strong style="color:#f5b942; font-size:0.95rem;">🤖 Ashok LIC AI Assistant</strong>
-                <span style="display:block; font-size:0.7rem; color:#cbd5e1;">🟢 24×7 सभी प्लान्स व सर्विस की जानकारी</span>
-            </div>
-            <button onclick="document.getElementById('aiChatModal').style.display='none'" style="background:rgba(255,255,255,0.15); color:white; border:none; border-radius:50%; width:28px; height:28px; font-weight:bold; cursor:pointer;">✕</button>
-        </div>
-
-        <div id="aiChatLog" style="height:240px; overflow-y:auto; padding:12px; background:#f8fafc; font-size:0.84rem; line-height:1.5;">
-            <div style="background:#e0f2fe; color:#0a2342; padding:10px; border-radius:10px; margin-bottom:8px;">
-                🙏 नमस्कार! मैं <b>अशोक कुमार जी का AI सहायक</b> हूँ। आप मुझसे किसी भी LIC प्लान (जीवन उत्सव, अमृत बाल, जीवन लाभ, टर्म प्लान), पेंशन, टैक्स छूट या बंद पॉलिसी चालू करने के बारे में पूछ सकते हैं!
-            </div>
-        </div>
-
-        <!-- Quick Topic Chips -->
-        <div style="padding:6px 10px; background:#f1f5f9; display:flex; overflow-x:auto; gap:6px;">
-            <button onclick="askSmartAI('पेंशन प्लान')" style="background:white; border:1px solid #cbd5e1; border-radius:14px; padding:4px 10px; font-size:0.74rem; white-space:nowrap; cursor:pointer;">👴 पेंशन</button>
-            <button onclick="askSmartAI('बच्चों का प्लान')" style="background:white; border:1px solid #cbd5e1; border-radius:14px; padding:4px 10px; font-size:0.74rem; white-space:nowrap; cursor:pointer;">🎓 बच्चे</button>
-            <button onclick="askSmartAI('टर्म बीमा')" style="background:white; border:1px solid #cbd5e1; border-radius:14px; padding:4px 10px; font-size:0.74rem; white-space:nowrap; cursor:pointer;">🛡️ टर्म प्लान</button>
-            <button onclick="askSmartAI('बंद पॉलिसी')" style="background:white; border:1px solid #cbd5e1; border-radius:14px; padding:4px 10px; font-size:0.74rem; white-space:nowrap; cursor:pointer;">🔄 रिवाइवल</button>
-            <button onclick="askSmartAI('टैक्स बचत')" style="background:white; border:1px solid #cbd5e1; border-radius:14px; padding:4px 10px; font-size:0.74rem; white-space:nowrap; cursor:pointer;">💰 टैक्स छूट</button>
-        </div>
-
-        <!-- Input Box -->
-        <div style="display:flex; padding:10px; background:white; border-top:1px solid #e2e8f0; gap:6px;">
-            <input type="text" id="aiUserQ" placeholder="अपना सवाल यहाँ लिखें (जैसे: जीवन उत्सव क्या है?)" onkeypress="if(event.key==='Enter')askSmartAI()" style="flex:1; padding:9px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.85rem;">
-            <button onclick="askSmartAI()" style="background:#0a2342; color:#f5b942; border:none; padding:0 14px; border-radius:8px; font-weight:bold; cursor:pointer;">भेजें ➔</button>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <a href="whatsapp://send?phone=919905130473&text=Hello%20Ashok%20Ji" class="btn btn-wa" style="font-size:0.8rem; padding:8px;">💬 Direct WhatsApp</a>
+            <button type="button" onclick="shareCard()" class="btn" style="background:rgba(255,255,255,0.18); color:white; border:1px solid rgba(255,255,255,0.3); font-size:0.8rem; padding:8px;">📤 डिजिटल कार्ड भेजें</button>
         </div>
     </div>
-</div>
-<script>
-    const GEMINI_API_KEY = "AQ.Ab8RN6IUxS0r_bw9V6br_rpmv4WCJOnf6Kw1F_s7HbFdfmseQA"; // 👈 यहाँ अपनी असली Gemini API Key पेस्ट करें
 
-    // पिछले सवालों और ग्राहक की जानकारी को याद रखने के लिए मेमोरी
-    let aiMemory = JSON.parse(localStorage.getItem("ashok_ai_memory") || "[]");
+    <div class="sec-title">👤 <span class="hi">हमारे बारे में (About Us)</span><span class="en">About Us</span></div>
+    <div class="card">
+        <p>नमस्कार! मैं <b>अशोक कुमार</b> (LIC Agent Code: <b>04201561</b> | DO Code: <b>341227</b>), पिछले <b>23+ वर्षों</b> से जीवन बीमा और वित्तीय नियोजन के क्षेत्र में सेवाएं दे रहा हूँ। <b>1303+ संतुष्ट पॉलिसीधारकों</b> के विश्वास के साथ मेरा उद्देश्य हर परिवार को सही बीमा सुरक्षा, बच्चों की उच्च शिक्षा और सम्मानजनक रिटायरमेंट पेंशन प्रदान करना है।</p>
+    </div>
 
-    async function askSmartAI(preset) {
-        const inp = document.getElementById('aiUserQ');
-        const q = (preset || inp.value).trim();
-        if (!q) return;
-        const log = document.getElementById('aiChatLog');
-        log.innerHTML += `<div style="text-align:right; margin-bottom:8px;"><span style="display:inline-block; background:#0a2342; color:white; padding:8px 12px; border-radius:10px;">${q}</span></div>`;
-        inp.value = "";
+    <div class="sec-title">👉 <span class="hi">प्रमुख योजनाएं एवं सेवाएं (बाईं ओर स्लाइड करें ➔)</span><span class="en">All LIC Plans</span></div>
+Use code with caution.
+🛠️ Existing Customer Service & Digital CatalogCustomer Service
 
-        const loadId = "aiLoad_" + Date.now();
-        log.innerHTML += `<div id="${loadId}" style="color:#64748b; font-size:0.78rem; margin-bottom:8px;">🤖 AI आपकी उम्र और जरूरत के अनुसार पूरा प्लान तैयार कर रहा है...</div>`;
-        log.scrollTop = log.scrollHeight;
 
-        // ग्राहक के सवाल को मेमोरी में सेव करें ताकि AI उससे सीख सके
-        aiMemory.push({ role: "user", parts: [{ text: q }] });
-        if (aiMemory.length > 10) aiMemory = aiMemory.slice(-10);
-        localStorage.setItem("ashok_ai_memory", JSON.stringify(aiMemory));
+💳 LIC Direct Pay
+ऑनलाइन प्रीमियम भुगतान करें।
+📚 LIC Digital Catalog
+सभी प्लान्स व जानकारी देखें।
+📄 पॉलिसी स्टेटस व रसीद
+स्टेटस व प्रीमियम सर्टिफिकेट।
+🔄 रिवाइवल व क्लेम मदद
+100% घर बैठे सर्विस सहायता।
+🧮 Financial Calculator Center (8-in-1)Financial Calculator
 
-        const systemInstruction = "You are the official AI Insurance Assistant for Ashok Kumar (LIC Zonal Manager Club Member, 23+ years experience, 1303+ happy policyholders, Agent Code: 04201561, DO Code: 341227, Ranchi & All India Digital Service). STRICT RULE: Answer ONLY about the specific LIC plan or topic asked by the user. Do NOT suggest, compare, or mention any other LIC plans unless the user explicitly asks for alternatives. Give a complete, clear answer in simple Hindi (or the user's language) with bullet points covering eligibility age, policy term, premium payment term, approximate estimated benefit/premium for their age, and tax benefits (80C/10(10D)).";
-        let replyText = "";
-        try {
-            if (!GEMINI_API_KEY || GEMINI_API_KEY === "YOUR_GEMINI_API_KEY") {
-                throw new Error("NO_KEY");
-            }
+कैलकुलेटर चुनें:
+1. Premium Calculator (अनुमानित प्रीमियम)
+2. HLV Calculator (जीवन बीमा सुरक्षा मूल्य)
+3. Retirement Calculator (रिटायरमेंट पेंशन)
+4. Child Education Calculator (शिक्षा व शादी)
+5. Savings Calculator (बचत व मैच्योरिटी फंड)
+6. Income Goal Calculator (लक्ष्य आय कैलकुलेटर)
+7. Insurance Gap Calculator (बीमा कमी जांच)
+8. MDRT / COT / TOT Business Calculator
 
-           const host = ["generativelanguage", "googleapis", "com"].join(".");
-        const path = ["v1beta", "models", "gemini-3.5-flash-lite:generateContent"].join("/");
-        const apiUrl = "https://" + host + "/" + path + "?key=" + GEMINI_API_KEY.trim();
 
-            const response = await fetch(apiUrl, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    system_instruction: { parts: [{ text: systemInstruction }] },
-                    contents: aiMemory
-                })
-            });
+बीमा राशि / लक्ष्य ₹:
+अवधि / उम्र (वर्ष):
+वर्तमान बचत / मौजूदा बीमा ₹:
 
-            const data = await response.json();
-            if (data.candidates && data.candidates[0] && data.candidates[0].content) {
-                const rawReply = data.candidates[0].content.parts[0].text;
-                // AI के जवाब को भी मेमोरी में सेव करें
-                aiMemory.push({ role: "model", parts: [{ text: rawReply }] });
-                localStorage.setItem("ashok_ai_memory", JSON.stringify(aiMemory));
+अनुमानित मासिक प्रीमियम:
+₹4,333 / माह
 
-                replyText = rawReply
-                    .replace(/\*\*(.*?)\*\*/g, '<b>$1</b>')
-                    .replace(/\n/g, '<br>');
-            } else if (data.error) {
-                throw new Error("API_ERR: " + data.error.message);
-            } else {
-                throw new Error("EMPTY");
-            }
-     } catch (err) {
-        if (err.message === "NO_KEY") {
-            replyText = "⚠️ <b>API Key नहीं लगी है:</b> कृपया कोड में <code>AQ.Ab8RN6IUxS0r_bw9V6br_rpmv4WCJOnf6Kw1F_s7HbFdfmseQA</code> की जगह अपनी असली Google Gemini API Key पेस्ट करें।";
-        } else if (err.message.startsWith("API_ERR")) {
-            replyText = "⚠️ <b>Gemini API संदेश:</b> " + err.message + "<br>(कृपया Google AI Studio में अपनी API Key की जांच करें।)";
-        } else {
-            replyText = "⚠️ <b>कनेक्शन विवरण:</b> " + err.message + "<br>कृपया इंटरनेट या API Key जांचें, या नीचे WhatsApp पर अशोक जी से बात करें।";
-        }
-    }
+इस गणना का सटीक LIC प्लान WhatsApp पर पाएं ➔
+📋 Customer Lead Generation System (मुफ्त सलाह)Consultation Form
 
-        const loadEl = document.getElementById(loadId);
-        if (loadEl) loadEl.remove();
 
-        log.innerHTML += `<div style="background:white; border:1px solid #cbd5e1; color:#1e293b; padding:10px; border-radius:10px; margin-bottom:8px; line-height:1.55;">
-            ${replyText}<br>
-            <a href="whatsapp://send?phone=919905130473&text=${encodeURIComponent('Hello Ashok Ji, I asked AI about: ' + q + '. Please share exact quotation.')}" style="display:inline-block; margin-top:8px; background:#25D366; color:white; padding:6px 12px; border-radius:6px; text-decoration:none; font-weight:bold; font-size:0.78rem;">💬 Ashok Ji से सटीक कोटेशन पाएं (WhatsApp)</a>
-        </div>`;
-        log.scrollTop = log.scrollHeight;
-    }
-</script>
-</body>
-</html>
+1. पूरा नाम *
+2. मोबाइल नंबर *
+3. आपकी उम्र *
+4. व्यवसाय *
+
+नौकरीपेशा (Salaried / Govt / Pvt)
+व्यापार / स्व-रोजगार (Business)
+प्रोफेशनल (Doctor / Engineer / CA)
+गृहिणी / छात्र / रिटायर्ड
+
+
+5. मासिक आय (वैकल्पिक)
+6. किस प्रकार की योजना चाहिए *
+
+बच्चों की उच्च शिक्षा / शादी प्लान
+आजीवन रिटायरमेंट पेंशन प्लान
+परिवार सुरक्षा (Term Insurance)
+बचत + टैक्स छूट (Guaranteed Return)
+पुरानी पॉलिसी रिवाइवल / क्लेम / सर्विस
+
+
+7. संपर्क करने का समय *
+
+सुबह (9:00 AM - 12:00 PM)
+दोपहर (12:00 PM - 4:00 PM)
+शाम (4:00 PM - 8:00 PM)
+कभी भी WhatsApp पर
+
+
+जानकारी सबमिट करें और WhatsApp पर जुड़ें ➔
+
+
+📂 सेव की गई लीड्स देखें (0)
+
+
+📱 मेरा डिजिटल QR Code (Scan & Save)QR Code
+
+
+
+
+⬇️ QR Code डाउनलोड करें
+
+Ashok Kumar — LIC Insurance Advisor
+
+ZM Club Member • 23+ Years Experience • 1303+ Happy Clients
+
+Agent Code: 04201561 | DO Code: 341227
+
+📍 Kanke, Sukurhutu, PS Kanke, Dist. Ranchi, Jharkhand
+
+📞 +91 9905130473 | +91 8789829272
+📞 Call Now
+💬 WhatsApp
+🤖 AI से पूछें
+🤖 Ashok LIC AI Assistant
+🟢 बोलकर या लिखकर किसी भी प्लान की जानकारी लें
+
+✕
+
+
+
+🙏 नमस्कार! मैं अशोक कुमार जी (1303+ संतुष्ट परिवार) का AI सहायक हूँ। आप मुझसे किसी भी LIC प्लान (जीवन उत्सव, जीवन उमंग, अमृत बाल, जीवन लक्ष्य, जीवन आनंद, जीवन लाभ, टर्म प्लान) के बारे में बोलकर या लिखकर पूछ सकते हैं!
+
+
+
+🎤
+
+भेजें ➔
+
+
+const myPhone = "919905130473";
+function shareCard() {
+const u1 = "https://ashokkumarlic";
+const u2 = ".github.io/ashok-kumar-lic/";
+const card = "🌐 Ashok Kumar — LIC Insurance Advisor\n🏆 ZM Club Member | 23+ Yrs Experience | 1303+ Happy Clients\n\n🔗 Visit Digital Portal: " + u1 + u2 + "\n📞 Call / WhatsApp: 9905130473 / 8789829272";
+window.location.href = "whatsapp://send?text=" + encodeURIComponent(card);
+}
+function openDirectPay() {
+const d = ["ebiz", "licindia", "in"].join(".");
+window.open("https://" + d + "/D2CPM/#DirectPay", "_blank");
+}
+function srvWA(srv) {
+window.location.href = "whatsapp://send?phone=" + myPhone + "&text=" + encodeURIComponent("Hello Ashok Ji, I need help with: " + srv);
+}
+const allLicPlans = [
+{ tag: "👴 Lifetime Income", name: "LIC जीवन उत्सव & Utsav Single", info: "• उम्र: 90 दिन से 65 वर्ष
+• भुगतान के बाद जीवन भर 10% गारंटीड आय" },
+{ tag: "👴 Whole Life Pension", name: "LIC जीवन उमंग (Plan 945)", info: "• 100 वर्ष की आयु तक 8% गारंटीड पेंशन
+• 100 वर्ष पर बड़ा एकमुश्त फंड" },
+{ tag: "🎓 Child Future", name: "LIC अमृत बाल & जीवन तरुण", info: "• बच्चों की उच्च शिक्षा व शादी फंड
+• ₹80/हजार गारंटीड एडिशन" },
+{ tag: "🎯 Goal Plan", name: "LIC जीवन लक्ष्य (Plan 733)", info: "• कन्यादान व बच्चों के लक्ष्य हेतु सर्वश्रेष्ठ
+• अनहोनी पर प्रीमियम माफ + सालाना आय" },
+{ tag: "🌟 Whole Life", name: "LIC जीवन आनंद (Plan 715)", info: "• मैच्योरिटी पर बड़ा एकमुश्त फंड
+• भुगतान के बाद भी जीवन भर बीमा कवर" },
+{ tag: "💰 High Return", name: "LIC जीवन लाभ & Bima Jyoti", info: "• सीमित वर्ष प्रीमियम, बड़ा टैक्स-फ्री फंड
+• Section 80C व 10(10D) टैक्स छूट" },
+{ tag: "💵 Money Back", name: "Money Back 720, 721 & Child 932", info: "• हर 5 साल में नियमित कैश-बैक
+• अंत में बोनस सहित मैच्योरिटी" },
+{ tag: "🛡️ Pure Protection", name: "Bima Kavach & Yuva Term", info: "• कम प्रीमियम में ₹50 लाख से ₹5 करोड़+ कवर
+• परिवार की संपूर्ण आर्थिक सुरक्षा" },
+{ tag: "👴 Immediate Pension", name: "Jeevan Akshay VII & Smart Pension", info: "• एकमुश्त निवेश पर तुरंत पेंशन शुरू
+• आजीवन गारंटीड ब्याज दर" },
+{ tag: "📈 ULIP Wealth", name: "Index Plus, SIIP & Nivesh Plus", info: "• शेयर बाजार ग्रोथ + बीमा कवर
+• गारंटीड एडिशन व वेल्थ क्रिएशन" },
+{ tag: "🏥 Health & Cancer", name: "New Cancer Cover & Health Shield", info: "• गंभीर बीमारी व कैंसर इलाज हेतु एकमुश्त राशि" }
+];
+const sliderBox = document.getElementById("planSlider");
+if (sliderBox) {
+sliderBox.innerHTML = allLicPlans.map(p => `
+
+
+${p.tag}
+${p.name}
+${p.info}
+💬 कोटेशन पाएं
+
+`).join("");
+}
+function renderCalcFields() {
+const t = document.getElementById('calcType').value;
+const l1 = document.getElementById('lbl1'), l2 = document.getElementById('lbl2'), l3 = document.getElementById('lbl3'), g3 = document.getElementById('grp3'), rt = document.getElementById('resTitle');
+g3.style.display = 'none';
+if (t === 'prem') { l1.innerText = 'बीमा राशि ₹:'; l2.innerText = 'पॉलिसी अवधि (वर्ष):'; rt.innerText = 'अनुमानित मासिक प्रीमियम:'; }
+else if (t === 'hlv') { l1.innerText = 'वार्षिक आय ₹:'; l2.innerText = 'वर्तमान उम्र:'; l3.innerText = 'मौजूदा बीमा ₹:'; g3.style.display = 'block'; rt.innerText = 'आवश्यक जीवन बीमा कवर (HLV):'; }
+else if (t === 'ret') { l1.innerText = 'मासिक बचत ₹:'; l2.innerText = 'वर्तमान उम्र:'; rt.innerText = '60 वर्ष बाद वार्षिक पेंशन:'; }
+else if (t === 'child') { l1.innerText = 'लक्ष्य फंड ₹:'; l2.innerText = 'बचे हुए वर्ष:'; rt.innerText = 'आवश्यक मासिक बचत:'; }
+else if (t === 'sav') { l1.innerText = 'मासिक बचत ₹:'; l2.innerText = 'बचत अवधि (वर्ष):'; rt.innerText = 'अनुमानित मैच्योरिटी फंड:'; }
+else if (t === 'inc') { l1.innerText = 'मासिक आय लक्ष्य ₹:'; l2.innerText = 'निवेश अवधि (वर्ष):'; rt.innerText = 'आवश्यक कुल फंड:'; }
+else if (t === 'gap') { l1.innerText = 'कुल सुरक्षा जरूरत ₹:'; l2.innerText = 'मौजूदा बीमा ₹:'; rt.innerText = 'बीमा कमी (Gap):'; }
+else if (t === 'mdrt') { l1.innerText = 'अब तक का कमीशन ₹:'; l2.innerText = 'लक्ष्य (1=MDRT, 3=COT, 6=TOT):'; rt.innerText = 'शेष कमीशन लक्ष्य:'; }
+runCalc();
+}
+function runCalc() {
+const t = document.getElementById('calcType').value;
+const v1 = parseFloat(document.getElementById('in1').value) || 0;
+const v2 = parseFloat(document.getElementById('in2').value) || 1;
+const v3 = parseFloat(document.getElementById('in3').value) || 0;
+let out = "";
+if (t === 'prem') out = "₹" + Math.round((v1 / (v2 * 12)) * 1.04).toLocaleString('en-IN') + " / माह";
+else if (t === 'hlv') { const m = Math.min(20, Math.max(5, Math.round((60 - v2) * 0.6))); out = "₹" + Math.max(0, (v1 * m) - v3).toLocaleString('en-IN'); }
+else if (t === 'ret') { const yrs = Math.max(5, 60 - v2); out = "₹" + Math.round(v1 * 12 * yrs * 1.65 * 0.08).toLocaleString('en-IN') + " / वर्ष"; }
+else if (t === 'child') { const r = 0.068 / 12, n = Math.max(5, v2) * 12; out = "₹" + Math.round((v1 * r) / (Math.pow(1 + r, n) - 1)).toLocaleString('en-IN') + " / माह"; }
+else if (t === 'sav') out = "₹" + Math.round(v1 * 12 * v2 * (1 + v2 * 0.065)).toLocaleString('en-IN') + "+";
+else if (t === 'inc') out = "₹" + Math.round((v1 * 12) / 0.075).toLocaleString('en-IN');
+else if (t === 'gap') out = "₹" + Math.max(0, v1 - v2).toLocaleString('en-IN');
+else if (t === 'mdrt') out = "₹" + Math.max(0, (950000 * Math.max(1, v2)) - v1).toLocaleString('en-IN');
+document.getElementById('resValue').innerText = out;
+}
+runCalc();
+function sendCalcWA() {
+const sel = document.getElementById('calcType');
+const cname = sel.options[sel.selectedIndex].text;
+const res = document.getElementById('resValue').innerText;
+window.location.href = "whatsapp://send?phone=" + myPhone + "&text=" + encodeURIComponent("Hello Ashok Ji, Calculator Result (" + cname + "): " + res);
+}
+function submitQuickBrandLead(e) {
+e.preventDefault();
+const name = document.getElementById('qbName').value;
+const phone = document.getElementById('qbPhone').value;
+const need = document.getElementById('qbNeed').value;
+const leads = JSON.parse(localStorage.getItem("ashok_leads") || "[]");
+leads.unshift({ name, phone, age: "-", occ: "24x7 Desk", inc: "-", plan: need, time: "Instant" });
+localStorage.setItem("ashok_leads", JSON.stringify(leads));
+updateLeadList();
+window.location.href = "whatsapp://send?phone=" + myPhone + "&text=" + encodeURIComponent("🌐 24×7 Lead:\nName: " + name + "\nMobile: " + phone + "\nNeed: " + need);
+}
+function updateLeadList() {
+const leads = JSON.parse(localStorage.getItem("ashok_leads") || "[]");
+document.getElementById("leadCount").innerText = leads.length;
+const box = document.getElementById("savedLeadsBox");
+box.innerHTML = leads.length === 0 ? "अभी तक कोई लीड सेव नहीं हुई है।" : leads.map((l, i) => <div style="padding:6px 0; border-bottom:1px solid #cbd5e1;"><b>${i+1}. ${l.name}</b> (${l.phone}) - ${l.plan}</div>).join("");
+}
+updateLeadList();
+function toggleLeads() {
+const box = document.getElementById("savedLeadsBox");
+box.style.display = box.style.display === "none" ? "block" : "none";
+}
+function submitLead(e) {
+e.preventDefault();
+const lead = {
+name: document.getElementById('lName').value,
+phone: document.getElementById('lPhone').value,
+age: document.getElementById('lAge').value,
+occ: document.getElementById('lOcc').value,
+inc: document.getElementById('lInc').value || "-",
+plan: document.getElementById('lPlan').value,
+time: document.getElementById('lTime').value
+};
+const leads = JSON.parse(localStorage.getItem("ashok_leads") || "[]");
+leads.unshift(lead);
+localStorage.setItem("ashok_leads", JSON.stringify(leads));
+updateLeadList();
+const msg = "New LIC Lead:\nName: " + lead.name + "\nMobile: " + lead.phone + "\nAge: " + lead.age + "\nPlan: " + lead.plan + "\nTime: " + lead.time;
+window.location.href = "whatsapp://send?phone=" + myPhone + "&text=" + encodeURIComponent(msg);
+}
+function startVoiceAI() {
+const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (!SpeechRec) { alert("कृपया कीबोर्ड के माइक 🎤 का उपयोग करें।"); return; }
+const rec = new SpeechRec();
+rec.lang = "hi-IN";
+const micBtn = document.getElementById("aiMicBtn");
+micBtn.style.background = "#16a34a"; micBtn.innerText = "🛑";
+rec.onresult = function(e) {
+const txt = e.results[0][0].transcript;
+document.getElementById("aiUserQ").value = txt;
+askSmartAI(txt);
+};
+rec.onend = function() { micBtn.style.background = "#dc2626"; micBtn.innerText = "🎤"; };
+rec.start();
+}
+function speakAIText(btn) {
+if (!window.speechSynthesis) return;
+window.speechSynthesis.cancel();
+const clean = btn.parentElement.innerText.replace("🔊 सुनें", "").replace("💬 Ashok Ji से कोटेशन पाएं", "").trim();
+const u = new SpeechSynthesisUtterance(clean);
+u.lang = "hi-IN";
+window.speechSynthesis.speak(u);
+}
+function askSmartAI(preset) {
+const inp = document.getElementById("aiUserQ");
+const q = (preset || (inp ? inp.value : "")).trim();
+if (!q) return;
+const log = document.getElementById("aiChatLog");
+log.innerHTML += <div style="text-align:right; margin-bottom:8px;"><span style="display:inline-block; background:#0a2342; color:white; padding:8px 12px; border-radius:10px;">${q}</span></div>;
+if (inp) inp.value = "";
+const ql = q.toLowerCase();
+let replyText = "";
+if (ql.includes("उत्सव") || ql.includes("utsav")) replyText = "👴 LIC जीवन उत्सव (Plan 871 & Single):
+• उम्र: 90 दिन से 65 वर्ष | भुगतान: 5 से 16 वर्ष
+• लाभ: भुगतान अवधि के बाद जीवन भर हर साल Sum Assured का 10% गारंटीड टैक्स-फ्री पेंशन।";
+else if (ql.includes("उमंग") || ql.includes("umang")) replyText = "👴 LIC जीवन उमंग (Plan 945):
+• उम्र: 90 दिन से 55 वर्ष | अवधि: 15, 20, 25 या 30 वर्ष
+• लाभ: भुगतान पूरा होने के बाद 100 वर्ष की आयु तक हर साल 8% गारंटीड टैक्स-फ्री पेंशन।";
+else if (ql.includes("अमृत") || ql.includes("amrit")) replyText = "🎓 LIC अमृत बाल (Plan 874):
+• बच्चे की उम्र: 30 दिन से 13 वर्ष | मैच्योरिटी: 18 से 25 वर्ष
+• लाभ: हर साल ₹80 प्रति हजार गारंटीड एडिशन व उच्च शिक्षा फंड।";
+else if (ql.includes("लक्ष्य") || ql.includes("lakshya") || ql.includes("कन्यादान")) replyText = "🎯 LIC जीवन लक्ष्य (Plan 733):
+• उम्र: 18 से 50 वर्ष | अवधि: 13 से 25 वर्ष
+• लाभ: अनहोनी पर प्रीमियम माफ, परिवार को सालाना 10% खर्च और मैच्योरिटी पर पूरा फंड।";
+else if (ql.includes("आनंद") || ql.includes("anand")) replyText = "🌟 LIC जीवन आनंद (Plan 715):
+• उम्र: 18 से 50 वर्ष | अवधि: 15 से 35 वर्ष
+• लाभ: मैच्योरिटी पर पूरा पैसा मिलने के बाद भी जीवन भर मुफ्त बीमा सुरक्षा।";
+else if (ql.includes("लाभ") || ql.includes("labh") || ql.includes("बचत")) replyText = "💰 LIC जीवन लाभ (Plan 936):
+• उम्र: 8 से 59 वर्ष | भुगतान: 10, 15 या 16 वर्ष
+• लाभ: कम साल पैसे जमा करके बड़ा टैक्स-फ्री फंड और Section 80C टैक्स छूट।";
+else if (ql.includes("टर्म") || ql.includes("term") || ql.includes("कवच")) replyText = "🛡️ LIC युवा टर्म & बीमा कवच:
+• उम्र: 18 से 65 वर्ष | कवर: ₹50 लाख से ₹5 करोड़+
+• लाभ: सबसे कम प्रीमियम में परिवार की संपूर्ण सुरक्षा।";
+else replyText = "🙏 अशोक कुमार (LIC ZM Club Advisor • 23+ वर्ष अनुभव • 1303+ संतुष्ट परिवार):
+• कृपया किसी भी प्लान का नाम लिखें या बोलें (जैसे: जीवन उत्सव, जीवन उमंग, अमृत बाल, जीवन लक्ष्य, जीवन आनंद, जीवन लाभ, टर्म प्लान)।";
+setTimeout(() => {
+log.innerHTML += <div style="background:white; border:1px solid #cbd5e1; color:#1e293b; padding:10px; border-radius:10px; margin-bottom:8px; line-height:1.55;"> ${replyText}<br> <a href="whatsapp://send?phone=${myPhone}&text=${encodeURIComponent("Hello Ashok Ji, I asked AI about: " + q)}" style="display:inline-block; margin-top:8px; background:#25D366; color:white; padding:6px 12px; border-radius:6px; text-decoration:none; font-weight:bold; font-size:0.78rem;">💬 Ashok Ji से कोटेशन पाएं</a> <button type="button" onclick="speakAIText(this)" style="margin-top:8px; margin-left:6px; background:#0a2342; color:#f5b942; border:none; padding:6px 10px; border-radius:6px; font-weight:bold; font-size:0.78rem; cursor:pointer;">🔊 सुनें</button> </div>;
+log.scrollTop = log.scrollHeight;
+}, 200);
+}
