@@ -134,9 +134,9 @@
         <span class="hi">मेरी वेबसाइट खोलने के लिए मोबाइल कैमरे से स्कैन करें</span>
         <span class="en">Scan with phone camera to open my website</span>
     </p>
-    <img src="qrcode_ashokkumarlic76.netlify.app.png" alt="Website QR Code" style="width:185px; height:185px; border:4px solid var(--navy); border-radius:12px; padding:6px; background:white;">
+    <img src="qrcode_ashokkumarlic.github.io.png" alt="Website QR Code" style="width:185px; height:185px; border:4px solid var(--navy); border-radius:12px; padding:6px; background:white;">
     <br><br>
-    <a href="qrcode_ashokkumarlic76.netlify.app.png" download="Ashok_Kumar_LIC_QR.png" class="btn btn-call" style="display:inline-block; width:85%;">
+    <a href="qrcode_ashokkumarlic.github.io.png" download="Ashok_Kumar_LIC_QR.png" class="btn btn-call" style="display:inline-block; width:85%;">
         ⬇️ QR Code डाउनलोड करें
     </a>
 </div>
@@ -275,7 +275,7 @@
 <script>
     let lang = 'hi';
     const myPhone = "919905130473";
-    const mySite = "https://ashokkumarlic76.netlify.app";
+    const mySite = "https://https://kumaryouraj-blip.github.io/ashok-lic/.netlify.app";
 
     // 1. Language Switcher
     function toggleLang() {
@@ -312,9 +312,13 @@
 
     // 4. Share Digital Card Button
     function shareCard() {
-        const card = "Ashok Kumar - LIC Insurance Advisor\nZM Club Member (All India Service)\n\nWebsite: " + mySite + "\n\nServices: New LIC Policy, Revival, Nominee & Claim Support\nAddress: Kanke, Sukurhutu, Ranchi\nCall / WhatsApp: 9905130473 / 8789829272";
+        const u1 = "https://ashokkumarlic";
+        const u2 = ".github.io/ashok-kumar-lic/";
+        const newLink = u1 + u2;
+        const card = "🌐 *Ashok Kumar — LIC Insurance Advisor*\n🏆 ZM Club Member | 23+ Yrs Experience | 1303+ Happy Clients\n\n🔗 Visit Digital Portal: " + newLink + "\n\nServices: New LIC Policy, Revival, Nominee & Claim Support\nAddress: Kanke, Sukurhutu, Ranchi\nCall / WhatsApp: 9905130473 / 8789829272";
         window.location.href = "whatsapp://send?text=" + encodeURIComponent(card);
     }
+    const shareBrandCard = shareCard;
 
     // 5. All 3 Calculators (HLV, Child, Retirement)
     function calcAll() {
