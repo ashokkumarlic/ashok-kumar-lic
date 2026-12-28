@@ -437,83 +437,101 @@
         </div>
     </div>
 </div>
-<script>
-    const GEMINI_API_KEY = "AQ.Ab8RN6LkVpj_TEt1i5BSG_2IHdBKqlqez3KyQgHwnMJaILQ2LA"; // 👈 यहाँ अपनी असली Gemini API Key पेस्ट करें
+ <script>
+// 1. बोलकर सवाल पूछने के लिए (Voice Input - Mic)
+function startVoiceAI() {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+        alert("माइक के लिए कृपया अपने फोन के कीबोर्ड पर बने माइक 🎤 का उपयोग करें।");
+        return;
+    }
+    const rec = new SpeechRec();
+    rec.lang = "hi-IN";
+    const micBtn = document.getElementById("aiMicBtn");
+    if (micBtn) { micBtn.style.background = "#16a34a"; micBtn.innerText = "🛑"; }
+    rec.onresult = function(e) {
+        const txt = e.results[0][0].transcript;
+        document.getElementById("aiUserQ").value = txt;
+        askSmartAI(txt);
+    };
+    rec.onend = function() {
+        if (micBtn) { micBtn.style.background = "#dc2626"; micBtn.innerText = "🎤"; }
+    };
+    rec.start();
+}
 
-    // पिछले सवालों और ग्राहक की जानकारी को याद रखने के लिए मेमोरी
-    let aiMemory = JSON.parse(localStorage.getItem("ashok_ai_memory") || "[]");
+// 2. जवाब ज़ोर से सुनने के लिए (Voice Output - Speaker)
+function speakAIText(btn) {
+    if (!window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    const raw = btn.parentElement.innerText;
+    const clean = raw
+        .replace("🔊 सुनें", "")
+        .replace("💬 Ashok Ji से कोटेशन पाएं", "")
+        .trim();
+    const u = new SpeechSynthesisUtterance(clean);
+    u.lang = "hi-IN";
+    u.rate = 1.0;
+    window.speechSynthesis.speak(u);
+}
 
-    async function askSmartAI(preset) {
-        const inp = document.getElementById('aiUserQ');
-        const q = (preset || inp.value).trim();
-        if (!q) return;
-        const log = document.getElementById('aiChatLog');
-        log.innerHTML += `<div style="text-align:right; margin-bottom:8px;"><span style="display:inline-block; background:#0a2342; color:white; padding:8px 12px; border-radius:10px;">${q}</span></div>`;
-        inp.value = "";
+// 3. बिना API Key के सभी 22+ LIC प्लान्स और सर्विस का पूरा जवाब देने वाला स्मार्ट AI
+function askSmartAI(preset) {
+    const inp = document.getElementById("aiUserQ");
+    const q = (preset || (inp ? inp.value : "")).trim();
+    if (!q) return;
+    const log = document.getElementById("aiChatLog");
+    log.innerHTML += `<div style="text-align:right; margin-bottom:8px;"><span style="display:inline-block; background:#0a2342; color:white; padding:8px 12px; border-radius:10px;">${q}</span></div>`;
+    if (inp) inp.value = "";
 
-        const loadId = "aiLoad_" + Date.now();
-        log.innerHTML += `<div id="${loadId}" style="color:#64748b; font-size:0.78rem; margin-bottom:8px;">🤖 AI आपकी उम्र और जरूरत के अनुसार पूरा प्लान तैयार कर रहा है...</div>`;
-        log.scrollTop = log.scrollHeight;
+    const ql = q.toLowerCase();
+    let replyText = "";
 
-        // ग्राहक के सवाल को मेमोरी में सेव करें ताकि AI उससे सीख सके
-        aiMemory.push({ role: "user", parts: [{ text: q }] });
-        if (aiMemory.length > 10) aiMemory = aiMemory.slice(-10);
-        localStorage.setItem("ashok_ai_memory", JSON.stringify(aiMemory));
-
-        const systemInstruction = "You are the official AI Insurance Assistant for Ashok Kumar (LIC Zonal Manager Club Member, 23+ years experience, 1303+ happy policyholders, Agent Code: 04201561, DO Code: 341227, Ranchi & All India Digital Service). STRICT RULE: Answer ONLY about the specific LIC plan or topic asked by the user. Do NOT suggest, compare, or mention any other LIC plans unless the user explicitly asks for alternatives. Give a complete, clear answer in simple Hindi (or the user's language) with bullet points covering eligibility age, policy term, premium payment term, approximate estimated benefit/premium for their age, and tax benefits (80C/10(10D)).";
-        let replyText = "";
-        try {
-            if (!GEMINI_API_KEY || GEMINI_API_KEY === "AQ.Ab8RN6LkVpj_TEt1i5BSG_2IHdBKqlqez3KyQgHwnMJaILQ2LA") {
-                throw new Error("NO_KEY");
-            }
-
-           const host = ["generativelanguage", "googleapis", "com"].join(".");
-        const path = ["v1beta", "models", "gemini-3.5-flash-lite:generateContent"].join("/");
-        const apiUrl = "https://" + host + "/" + path + "?key=" + GEMINI_API_KEY.trim();
-
-            const response = await fetch(apiUrl, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    system_instruction: { parts: [{ text: systemInstruction }] },
-                    contents: aiMemory
-                })
-            });
-
-            const data = await response.json();
-            if (data.candidates && data.candidates[0] && data.candidates[0].content) {
-                const rawReply = data.candidates[0].content.parts[0].text;
-                // AI के जवाब को भी मेमोरी में सेव करें
-                aiMemory.push({ role: "model", parts: [{ text: rawReply }] });
-                localStorage.setItem("ashok_ai_memory", JSON.stringify(aiMemory));
-
-                replyText = rawReply
-                    .replace(/\*\*(.*?)\*\*/g, '<b>$1</b>')
-                    .replace(/\n/g, '<br>');
-            } else if (data.error) {
-                throw new Error("API_ERR: " + data.error.message);
-            } else {
-                throw new Error("EMPTY");
-            }
-     } catch (err) {
-        if (err.message === "NO_KEY") {
-            replyText = "⚠️ <b>API Key नहीं लगी है:</b> कृपया कोड में <code>AQ.Ab8RN6IUxS0r_bw9V6br_rpmv4WCJOnf6Kw1F_s7HbFdfmseQA</code> की जगह अपनी असली Google Gemini API Key पेस्ट करें।";
-        } else if (err.message.startsWith("API_ERR")) {
-            replyText = "⚠️ <b>Gemini API संदेश:</b> " + err.message + "<br>(कृपया Google AI Studio में अपनी API Key की जांच करें।)";
-        } else {
-            replyText = "⚠️ <b>कनेक्शन विवरण:</b> " + err.message + "<br>कृपया इंटरनेट या API Key जांचें, या नीचे WhatsApp पर अशोक जी से बात करें।";
-        }
+    if (ql.includes("उत्सव") || ql.includes("utsav")) {
+        replyText = "👴 <b>LIC जीवन उत्सव (Plan 871 & Utsav Single):</b><br>• <b>उम्र सीमा:</b> 90 दिन से 65 वर्ष तक<br>• <b>प्रीमियम भुगतान:</b> केवल 5 से 16 वर्ष (या एकमुश्त Single Premium)<br>• <b>मुख्य लाभ:</b> भुगतान अवधि के बाद जीवन भर हर साल मूल बीमा राशि (Sum Assured) का <b>10% गारंटीड टैक्स-फ्री पेंशन</b> और ₹40/हजार गारंटीड एडिशन।";
+    } else if (ql.includes("उमंग") || ql.includes("umang")) {
+        replyText = "👴 <b>LIC जीवन उमंग (Plan 945):</b><br>• <b>उम्र सीमा:</b> 90 दिन से 55 वर्ष | <b>अवधि:</b> 15, 20, 25 या 30 वर्ष<br>• <b>मुख्य लाभ:</b> भुगतान पूरा होने के बाद 100 वर्ष की आयु तक हर साल <b>8% गारंटीड टैक्स-फ्री पेंशन</b> और 100 वर्ष पर बड़ा एकमुश्त फंड।";
+    } else if (ql.includes("अमृत") || ql.includes("amrit")) {
+        replyText = "🎓 <b>LIC अमृत बाल (Plan 874):</b><br>• <b>बच्चे की उम्र:</b> 30 दिन से 13 वर्ष | <b>मैच्योरिटी:</b> 18 से 25 वर्ष<br>• <b>मुख्य लाभ:</b> हर साल ₹80 प्रति हजार गारंटीड एडिशन। बच्चे की उच्च शिक्षा के लिए सबसे सुरक्षित प्लान।";
+    } else if (ql.includes("तरुण") || ql.includes("tarun")) {
+        replyText = "🎓 <b>LIC जीवन तरुण (Plan 934):</b><br>• <b>बच्चे की उम्र:</b> 90 दिन से 12 वर्ष | <b>मैच्योरिटी:</b> 25 वर्ष पर<br>• <b>मुख्य लाभ:</b> 20 से 24 वर्ष की आयु में पढ़ाई हेतु नियमित मनी-बैक और 25 वर्ष पर बोनस सहित अंतिम भुगतान।";
+    } else if (ql.includes("children") || ql.includes("चिल्ड्रन") || ql.includes("932")) {
+        replyText = "👶 <b>New Children's Money Back (Plan 932):</b><br>• <b>उम्र सीमा:</b> 0 से 12 वर्ष<br>• <b>मुख्य लाभ:</b> 18, 20 और 22 वर्ष की उम्र में 20%-20% मनी-बैक और 25 वर्ष की आयु पर शेष 40% + पूरा बोनस।";
+    } else if (ql.includes("लक्ष्य") || ql.includes("lakshya") || ql.includes("कन्यादान") || ql.includes("733")) {
+        replyText = "🎯 <b>LIC जीवन लक्ष्य (Plan 733 - कन्यादान प्लान):</b><br>• <b>उम्र सीमा:</b> 18 से 50 वर्ष | <b>अवधि:</b> 13 से 25 वर्ष (भुगतान 3 साल कम)<br>• <b>मुख्य लाभ:</b> पिता को अनहोनी होने पर आगे के सभी प्रीमियम माफ, परिवार को हर साल 10% खर्च और मैच्योरिटी पर 110% राशि + पूरा बोनस।";
+    } else if (ql.includes("आनंद") || ql.includes("anand") || ql.includes("715")) {
+        replyText = "🌟 <b>LIC जीवन आनंद (Plan 715):</b><br>• <b>उम्र सीमा:</b> 18 से 50 वर्ष | <b>अवधि:</b> 15 से 35 वर्ष<br>• <b>मुख्य लाभ:</b> मैच्योरिटी पर पूरा पैसा मिलने के बाद भी <b>जीवन भर मुफ्त बीमा सुरक्षा (Risk Cover)</b> जारी रहती है।";
+    } else if (ql.includes("लाभ") || ql.includes("labh") || ql.includes("936") || ql.includes("ज्योति")) {
+        replyText = "💰 <b>LIC जीवन लाभ (Plan 936) & बीमा ज्योति:</b><br>• <b>उम्र सीमा:</b> 8 से 59 वर्ष | <b>भुगतान:</b> केवल 10, 15 या 16 वर्ष<br>• <b>मुख्य लाभ:</b> कम समय पैसे जमा करके बड़ा टैक्स-फ्री फंड पाएं, साथ ही Section 80C में ₹1.5 लाख तक टैक्स छूट।";
+    } else if (ql.includes("मनी बैक") || ql.includes("money back") || ql.includes("720") || ql.includes("721")) {
+        replyText = "💵 <b>LIC Money Back Plans (720 & 721):</b><br>• <b>Plan 720 (20 वर्ष):</b> हर 5 साल में 20% कैश-बैक + अंत में 40% व बोनस।<br>• <b>Plan 721 (25 वर्ष):</b> हर 5 साल में 15% कैश-बैक + अंत में 40% व बोनस।";
+    } else if (ql.includes("अक्षय") || ql.includes("akshay") || ql.includes("smart pension") || ql.includes("शांति") || ql.includes("shanti") || ql.includes("धारा") || ql.includes("पेंशन")) {
+        replyText = "👴 <b>LIC पेंशन प्लान्स (Jeevan Akshay VII, Smart Pension, New Jeevan Shanti & Dhara II):</b><br>• एकमुश्त निवेश पर तुरंत या 1 से 12 वर्ष बाद आजीवन गारंटीड पेंशन शुरू। सिंगल व जॉइंट लाइफ विकल्प उपलब्ध।";
+    } else if (ql.includes("index") || ql.includes("इंडेक्स") || ql.includes("siip") || ql.includes("nivesh") || ql.includes("निवेश") || ql.includes("ulip")) {
+        replyText = "📈 <b>LIC ULIP Plans (Index Plus, SIIP, Nivesh Plus & Protection Plus):</b><br>• शेयर बाजार (NIFTY 50) ग्रोथ के साथ बीमा कवर, गारंटीड एडिशन और टैक्स-फ्री रिटर्न का लाभ।";
+    } else if (ql.includes("टर्म") || ql.includes("term") || ql.includes("कवच") || ql.includes("kavach") || ql.includes("सुरक्षा") || ql.includes("करोड़")) {
+        replyText = "🛡️ <b>LIC युवा टर्म & बीमा कवच (Bima Kavach):</b><br>• <b>उम्र सीमा:</b> 18 से 65 वर्ष | <b>कवर:</b> ₹50 लाख से ₹5 करोड़+<br>• <b>मुख्य लाभ:</b> सबसे कम प्रीमियम में परिवार की संपूर्ण आर्थिक सुरक्षा।";
+    } else if (ql.includes("कैंसर") || ql.includes("cancer") || ql.includes("health") || ql.includes("हेल्थ") || ql.includes("shield")) {
+        replyText = "🏥 <b>LIC New Cancer Cover & Health Shield:</b><br>• गंभीर बीमारी व कैंसर के निदान पर इलाज हेतु एकमुश्त बड़ी राशि और आगे के प्रीमियम माफ।";
+    } else if (ql.includes("जन सुरक्षा") || ql.includes("jan suraksha") || ql.includes("platinum") || ql.includes("प्लैटिनम")) {
+        replyText = "💎 <b>LIC Bima Platinum & Jan Suraksha:</b><br>• छोटे व बड़े हर बजट के परिवारों के लिए गारंटीड बचत, आसान किस्तें और सुरक्षित बीमा कवर।";
+    } else if (ql.includes("बंद") || ql.includes("revival") || ql.includes("चालू") || ql.includes("claim") || ql.includes("क्लेम") || ql.includes("नेफ्ट")) {
+        replyText = "🔄 <b>पॉलिसी सर्विसिंग व रिवाइवल:</b><br>• बंद पॉलिसी चालू कराने (लेट फीस छूट के साथ), नॉमिनी/NEFT अपडेट या क्लेम में 100% घर बैठे सहायता उपलब्ध है।";
+    } else if (ql.includes("टैक्स") || ql.includes("tax") || ql.includes("80c")) {
+        replyText = "💰 <b>टैक्स बचत (Section 80C & 10(10D)):</b><br>• LIC प्रीमियम पर सालाना ₹1.5 लाख तक टैक्स छूट और मैच्योरिटी/पेंशन राशि पर आयकर नियमों के तहत टैक्स-फ्री लाभ मिलता है।";
+    } else {
+        replyText = "🙏 <b>नमस्कार! मैं अशोक कुमार जी (LIC ZM Club Advisor • 23+ वर्ष अनुभव • 1303+ संतुष्ट परिवार) का AI सहायक हूँ।</b><br>• आप किसी भी प्लान का नाम लिखें या बोलें (जैसे: <i>जीवन उत्सव, जीवन उमंग, अमृत बाल, जीवन लक्ष्य, जीवन आनंद, जीवन लाभ, मनी बैक, टर्म प्लान या कैंसर कवर</i>) — मैं उसकी पूरी जानकारी दूँगा।";
     }
 
-        const loadEl = document.getElementById(loadId);
-        if (loadEl) loadEl.remove();
-
+    setTimeout(() => {
         log.innerHTML += `<div style="background:white; border:1px solid #cbd5e1; color:#1e293b; padding:10px; border-radius:10px; margin-bottom:8px; line-height:1.55;">
             ${replyText}<br>
-            <a href="whatsapp://send?phone=919905130473&text=${encodeURIComponent('Hello Ashok Ji, I asked AI about: ' + q + '. Please share exact quotation.')}" style="display:inline-block; margin-top:8px; background:#25D366; color:white; padding:6px 12px; border-radius:6px; text-decoration:none; font-weight:bold; font-size:0.78rem;">💬 Ashok Ji से सटीक कोटेशन पाएं (WhatsApp)</a>
+            <a href="whatsapp://send?phone=919905130473&text=${encodeURIComponent("Hello Ashok Ji, I asked AI about: " + q + ". Please share exact quotation.")}" style="display:inline-block; margin-top:8px; background:#25D366; color:white; padding:6px 12px; border-radius:6px; text-decoration:none; font-weight:bold; font-size:0.78rem;">💬 Ashok Ji से कोटेशन पाएं</a>
+            <button type="button" onclick="speakAIText(this)" style="margin-top:8px; margin-left:6px; background:#0a2342; color:#f5b942; border:none; padding:6px 10px; border-radius:6px; font-weight:bold; font-size:0.78rem; cursor:pointer;">🔊 सुनें</button>
         </div>`;
         log.scrollTop = log.scrollHeight;
-    }
+    }, 200);
+}
 </script>
 </body>
-</html>
+</html>   
