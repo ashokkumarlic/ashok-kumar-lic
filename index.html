@@ -438,7 +438,7 @@
     </div>
 </div>
 <script>
-    const GEMINI_API_KEY = "AQ.Ab8RN6IUxS0r_bw9V6br_rpmv4WCJOnf6Kw1F_s7HbFdfmseQA"; // 👈 यहाँ अपनी असली Gemini API Key पेस्ट करें
+    const GEMINI_API_KEY = "AQ.Ab8RN6LkVpj_TEt1i5BSG_2IHdBKqlqez3KyQgHwnMJaILQ2LA"; // 👈 यहाँ अपनी असली Gemini API Key पेस्ट करें
 
     // पिछले सवालों और ग्राहक की जानकारी को याद रखने के लिए मेमोरी
     let aiMemory = JSON.parse(localStorage.getItem("ashok_ai_memory") || "[]");
@@ -463,7 +463,7 @@
         const systemInstruction = "You are the official AI Insurance Assistant for Ashok Kumar (LIC Zonal Manager Club Member, 23+ years experience, 1303+ happy policyholders, Agent Code: 04201561, DO Code: 341227, Ranchi & All India Digital Service). STRICT RULE: Answer ONLY about the specific LIC plan or topic asked by the user. Do NOT suggest, compare, or mention any other LIC plans unless the user explicitly asks for alternatives. Give a complete, clear answer in simple Hindi (or the user's language) with bullet points covering eligibility age, policy term, premium payment term, approximate estimated benefit/premium for their age, and tax benefits (80C/10(10D)).";
         let replyText = "";
         try {
-            if (!GEMINI_API_KEY || GEMINI_API_KEY === "YOUR_GEMINI_API_KEY") {
+            if (!GEMINI_API_KEY || GEMINI_API_KEY === "AQ.Ab8RN6LkVpj_TEt1i5BSG_2IHdBKqlqez3KyQgHwnMJaILQ2LA") {
                 throw new Error("NO_KEY");
             }
 
