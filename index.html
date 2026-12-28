@@ -1,4 +1,89 @@
-    <div class="sec-title">👉 <span class="hi">प्रमुख योजनाएं एवं सेवाएं (बाईं ओर स्लाइड करें ➔)</span><span class="en">All LIC Plans</span></div>
+<!DOCTYPE html>
+<html lang="hi">
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ashok Kumar - LIC Advisor</title>
+<style>
+    :root { --navy: #0a2342; --blue: #143d73; --gold: #f5b942; --bg: #f2f5f9; --wa: #25D366; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+    body { background: var(--bg); color: #1e293b; line-height: 1.5; padding-bottom: 70px; }
+    header { background: var(--navy); color: white; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; border-bottom: 2px solid var(--gold); }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .avatar { width: 38px; height: 38px; background: var(--gold); color: var(--navy); font-weight: bold; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .brand h1 { font-size: 1.1rem; }
+    .brand span { font-size: 0.75rem; color: var(--gold); display: block; }
+    .lang-btn { background: transparent; color: var(--gold); border: 1px solid var(--gold); padding: 5px 12px; border-radius: 20px; font-weight: bold; font-size: 0.8rem; }
+    .hero { background: linear-gradient(160deg, var(--navy), var(--blue)); color: white; text-align: center; padding: 28px 16px 40px; border-radius: 0 0 25px 25px; }
+    .badge { background: var(--gold); color: var(--navy); padding: 4px 14px; border-radius: 20px; font-weight: bold; font-size: 0.8rem; display: inline-block; margin-bottom: 12px; }
+    .hero h2 { font-size: 1.4rem; margin-bottom: 8px; }
+    .hero p { font-size: 0.9rem; color: #cbd5e1; margin-bottom: 18px; }
+    .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 380px; margin: 0 auto; }
+    .btn { padding: 11px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 0.9rem; text-align: center; border: none; cursor: pointer; }
+    .btn-wa { background: var(--wa); color: white; }
+    .btn-call { background: var(--gold); color: var(--navy); }
+    .btn-share { grid-column: span 2; background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: white; margin: -22px 16px 16px; padding: 12px 6px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); text-align: center; }
+    .stats h4 { color: var(--navy); font-size: 1rem; }
+    .stats span { color: #64748b; font-size: 0.72rem; display: block; }
+    .container { padding: 10px 16px; }
+    .sec-title { color: var(--navy); font-size: 1.15rem; font-weight: bold; margin: 16px 0 10px; border-left: 4px solid var(--gold); padding-left: 8px; }
+    .card { background: white; padding: 14px; border-radius: 12px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .tag { background: #fff4d8; color: #9a6700; font-size: 0.72rem; font-weight: bold; padding: 2px 8px; border-radius: 10px; display: inline-block; margin-bottom: 4px; }
+    .card h3 { color: var(--navy); font-size: 1rem; margin-bottom: 4px; }
+    .card p { color: #64748b; font-size: 0.85rem; }
+    .srv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .srv { background: white; padding: 12px; border-radius: 10px; border-bottom: 3px solid var(--blue); }
+    .srv h4 { color: var(--navy); font-size: 0.9rem; margin-bottom: 3px; }
+    .srv p { color: #64748b; font-size: 0.78rem; }
+    .form-box { background: white; padding: 16px; border-radius: 14px; border-top: 4px solid var(--gold); box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+    .fg { margin-bottom: 10px; }
+    .fg label { display: block; font-weight: bold; color: var(--navy); font-size: 0.85rem; margin-bottom: 4px; }
+    .fg input, .fg select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; }
+    .sub-btn { width: 100%; background: var(--navy); color: var(--gold); border: none; padding: 13px; font-weight: bold; border-radius: 10px; font-size: 1rem; cursor: pointer; }
+    footer { background: var(--navy); color: #cbd5e1; text-align: center; padding: 20px 14px; margin-top: 24px; font-size: 0.85rem; border-top: 3px solid var(--gold); }
+    .bar { position: fixed; bottom: 0; left: 0; right: 0; background: white; padding: 8px 14px; display: flex; gap: 10px; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); }
+    .bar a { flex: 1; text-align: center; padding: 10px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 0.9rem; }
+    .en { display: none!important }
+</style>
+<body>
+<header>
+    <div class="brand">
+        <img src="AshokKumar.jpeg" alt="
+        AshokKumar" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #f5b942;">
+        <div>
+            <h1>Ashok Kumar</h1>
+            <span class="hi">LIC ZM Club मेंबर • रांची</span>
+            <span class="en">LIC ZM Club Member • Ranchi</span>
+        </div>
+    </div>
+    <button class="lang-btn" onclick="toggleLang()">हिन्दी / EN</button>
+</header>
+
+<section class="hero">
+    <img src="AshokKumar.jpeg" alt="Ashok Kumar" style="width:105px; height:105px;border-radius:50%;object-fit:cover;border:3px sold #f5b942;display:block;margin:0 auto 12px;">
+    <div class="badge">🏆 Zonal Manager (ZM) Club Member • All India Service</div>
+    <h2 class="hi">आपके परिवार की आर्थिक सुरक्षा का भरोसेमंद साथी</h2>
+    <p class="hi">23+ वर्षों के अनुभव और 1303+ संतुष्ट पॉलिसीधारकों के विश्वास के साथ संपूर्ण बीमा एवं वित्तीय समाधान।</p>
+    <h2 class="en">Trusted Partner for Your Family's Financial Security</h2>
+    <p class="hi">संपूर्ण भारत (All India) में घर बैठे ऑनलाइन LIC पॉलिसी, बच्चों की उच्च शिक्षा और शादी के लिए, गारंटीड पेंशन और पॉलिसी सर्विसिंग के लिए जुड़ें।</p>
+    <div class="btns">
+        <a href="whatsapp://send?phone=919905130473&text=Hello%20Ashok%20Ji" class="btn btn-wa">💬 WhatsApp</a>
+        <a href="tel:+919905130473" class="btn btn-call">📞 Call Now</a>
+        <button onclick="shareCard()" class="btn btn-share">📤 <span class="hi">क्लाइंट को मेरा कार्ड भेजें (Share)</span><span class="en">Share Digital Card</span></button>
+    </div>
+</section>
+
+<div class="stats">
+    <div><h4>ZM Club</h4><span class="hi">प्रतिष्ठित सलाहकार</span><span class="en">Elite Advisor</span></div>
+    <div><h4>100%</h4><span class="hi">क्लेम सहायता</span><span class="en">Claim Support</span></div>
+    <div><h4>All India</h4><span class="hi">ऑनलाइन LIC सेवा</span><span class="en">Pan-India Service</span></div>
+</div>
+
+<div class="container"> 
+
+<div class="sec-title">👉 <span class="hi">प्रमुख योजनाएं एवं सेवाएं (बाईं ओर स्लाइड करें ➔)</span><span class="en">All LIC Plans</span></div>
     <div id="planSlider" style="display:flex; overflow-x:auto; gap:12px; padding:4px 2px 12px; scroll-snap-type:x mandatory;"></div>
 
     <div class="sec-title">🛠️ <span class="hi">Existing Customer Service & Digital Catalog</span><span class="en">Customer Service</span></div>
